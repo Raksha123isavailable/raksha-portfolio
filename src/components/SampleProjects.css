@@ -1,0 +1,112 @@
+.sample-projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sample-project-row {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  overflow: hidden;
+  border-color: var(--border-subtle);
+}
+
+.sample-project-row.is-reversed .sample-thumb-pane {
+  order: 2;
+}
+
+.sample-thumb-pane {
+  position: relative;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  background: var(--bg-surface-nested);
+  border-right: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.sample-project-row.is-reversed .sample-thumb-pane {
+  border-right: none;
+  border-left: 1px solid var(--border-subtle);
+}
+
+.sample-thumb-glow {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.22), transparent 68%);
+  pointer-events: none;
+}
+
+.sample-thumb-icon {
+  color: var(--accent-cyan);
+  position: relative;
+  z-index: 1;
+}
+
+.sample-slot-pill {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-purple);
+  background: rgba(139, 92, 246, 0.14);
+  border: 1px solid var(--border-purple);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.sample-content-pane {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.sample-content-pane h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.sample-content-pane p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.sample-tech-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sample-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+@media (max-width: 860px) {
+  .sample-project-row {
+    grid-template-columns: 1fr;
+  }
+
+  .sample-project-row.is-reversed .sample-thumb-pane {
+    order: 0;
+    border-left: none;
+  }
+
+  .sample-thumb-pane {
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+}
