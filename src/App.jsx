@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { MotionConfig } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { Info, X } from 'lucide-react';
 import { isPlaceholderValue, navLinks, portfolioDefaults } from './data/portfolioData';
 import {
@@ -9,6 +9,7 @@ import {
 } from './utils/portfolioEngine';
 import { useScrollSpy } from './hooks/useScrollSpy';
 import { BackgroundLayers } from './components/BackgroundLayers';
+import { IntroSplash } from './components/IntroSplash';
 import { CommandPalette } from './components/CommandPalette';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -26,6 +27,7 @@ export function App() {
   const sectionIds = useMemo(() => navLinks.map((link) => link.id), []);
   const activeId = useScrollSpy(sectionIds);
   const [toast, setToast] = useState(null);
+  const [introComplete, setIntroComplete] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [customizerOpen, setCustomizerOpen] = useState(false);
   const [theme, setTheme] = useState('light');
@@ -142,47 +144,66 @@ export function App() {
       <div className="app-shell">
         <BackgroundLayers />
 
-        <Navbar
-          personalInfo={personalInfo}
-          activeId={activeId}
-          onDownloadCV={handleDownloadCV}
-          onOpenPalette={() => setPaletteOpen(true)}
-          onOpenCustomizer={() => setCustomizerOpen(true)}
-          theme={theme}
-          onToggleTheme={toggleTheme}
-        />
+        <AnimatePresence mode="wait">
+          {!introComplete ? (
+            <IntroSplash
+              key="intro-splash"
+              fullName={personalInfo.fullName}
+              subtitle={personalInfo.identity}
+              location={personalInfo.location}
+              onComplete={() => setIntroComplete(true)}
+            />
+          ) : (
+            <motion.div
+              key="portfolio-content"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Navbar
+                personalInfo={personalInfo}
+                activeId={activeId}
+                onDownloadCV={handleDownloadCV}
+                onOpenPalette={() => setPaletteOpen(true)}
+                onOpenCustomizer={() => setCustomizerOpen(true)}
+                theme={theme}
+                onToggleTheme={toggleTheme}
+              />
 
-        <main>
-          <Hero
-            personalInfo={personalInfo}
-            onExternalAction={handleExternalAction}
-            onDownloadCV={handleDownloadCV}
-            onNavigate={scrollToSection}
-          />
-          <About aboutData={aboutData} personalInfo={personalInfo} />
-          <Academics academicData={academicData} />
-          <Skills skillCategories={skillCategories} />
-          <FeaturedProject
-            featuredProject={featuredProject}
-            onExternalAction={handleExternalAction}
-          />
-          <SampleProjects
-            sampleProjects={sampleProjects}
-            onExternalAction={handleExternalAction}
-          />
-          <Achievements
-            achievementsSummary={achievementsSummary}
-            certificateShowcase={certificateShowcase}
-          />
-          <Contact
-            personalInfo={personalInfo}
-            onExternalAction={handleExternalAction}
-            onDownloadCV={handleDownloadCV}
-            onNotify={showToast}
-          />
-        </main>
+              <main>
+                <Hero
+                  personalInfo={personalInfo}
+                  onExternalAction={handleExternalAction}
+                  onDownloadCV={handleDownloadCV}
+                  onNavigate={scrollToSection}
+                />
+                <About aboutData={aboutData} personalInfo={personalInfo} />
+                <Academics academicData={academicData} />
+                <Skills skillCategories={skillCategories} />
+                <FeaturedProject
+                  featuredProject={featuredProject}
+                  onExternalAction={handleExternalAction}
+                />
+                <SampleProjects
+                  sampleProjects={sampleProjects}
+                  onExternalAction={handleExternalAction}
+                />
+                <Achievements
+                  achievementsSummary={achievementsSummary}
+                  certificateShowcase={certificateShowcase}
+                />
+                <Contact
+                  personalInfo={personalInfo}
+                  onExternalAction={handleExternalAction}
+                  onDownloadCV={handleDownloadCV}
+                  onNotify={showToast}
+                />
+              </main>
 
-        <Footer personalInfo={personalInfo} onExternalAction={handleExternalAction} />
+              <Footer personalInfo={personalInfo} onExternalAction={handleExternalAction} />
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <CommandPalette
           personalInfo={personalInfo}

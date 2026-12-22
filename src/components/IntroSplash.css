@@ -1,0 +1,97 @@
+.intro-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background-color: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.intro-splash-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 52% at 15% 12%, rgba(219, 234, 254, 0.72), transparent 60%),
+    radial-gradient(ellipse 58% 46% at 88% 85%, rgba(254, 243, 199, 0.56), transparent 58%);
+}
+
+[data-theme='dark'] .intro-splash-backdrop {
+  background:
+    radial-gradient(ellipse 65% 48% at 15% 12%, rgba(30, 58, 138, 0.28), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 88% 85%, rgba(180, 83, 9, 0.12), transparent 58%);
+}
+
+.intro-splash-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 680px;
+}
+
+.intro-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 14px;
+}
+
+.intro-name-display {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.28em;
+  font-size: clamp(2.75rem, 7vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+  margin-bottom: 18px;
+}
+
+.intro-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.intro-word-first {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.intro-word-last {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-primary);
+  padding-right: 0.04em;
+}
+
+.intro-accent-rule {
+  width: 140px;
+  height: 3px;
+  border-radius: 999px;
+  transform-origin: center;
+  background: linear-gradient(90deg, #1d4ed8, #b45309);
+  margin-bottom: 14px;
+}
+
+.intro-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
