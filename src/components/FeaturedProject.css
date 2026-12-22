@@ -94,42 +94,6 @@
   line-height: 1.6;
 }
 
-.sample-slot-pill {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #fda4af;
-  background: rgba(244, 63, 94, 0.14);
-  border: 1px solid rgba(251, 113, 133, 0.35);
-  padding: 4px 10px;
-  border-radius: 999px;
-}
-
-[data-theme='light'] .sample-slot-pill {
-  color: #be123c;
-  background: rgba(225, 29, 72, 0.1);
-}
-
-.sample-tech-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.tech-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  background: var(--bg-card-solid);
-  border: 1px solid var(--border-subtle);
-  padding: 4px 9px;
-  border-radius: 999px;
-}
-
 .sample-actions-row {
   margin-top: auto;
   display: flex;

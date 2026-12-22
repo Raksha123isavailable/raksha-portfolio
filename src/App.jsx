@@ -25,9 +25,9 @@ import { PortfolioCustomizer } from './components/PortfolioCustomizer';
 
 export function App() {
   const sectionIds = useMemo(() => navLinks.map((link) => link.id), []);
-  const activeId = useScrollSpy(sectionIds);
   const [toast, setToast] = useState(null);
   const [introComplete, setIntroComplete] = useState(false);
+  const activeId = useScrollSpy(sectionIds, introComplete);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [customizerOpen, setCustomizerOpen] = useState(false);
   const [theme, setTheme] = useState('light');

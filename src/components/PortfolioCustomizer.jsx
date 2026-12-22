@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { portfolioDefaults } from '../data/portfolioData';
 import {
   CalendarClock,
   Check,
@@ -33,41 +34,42 @@ export function PortfolioCustomizer({
 }) {
   const [activeSubTab, setActiveSubTab] = useState('semester');
   const [copiedJson, setCopiedJson] = useState(false);
+  const wasOpenRef = useRef(false);
 
-  const [draft, setDraft] = useState(() => ({
-    bimSchedule: { ...resolvedData.bimSchedule },
-    personalInfo: { ...resolvedData.personalInfo },
-    aboutParagraph0: resolvedData.aboutData.paragraphs[0] || '',
-    aboutParagraph1: resolvedData.aboutData.paragraphs[1] || '',
-    semesterResults: { ...(overrides?.semesterResults || {}) },
-    sampleProjects: resolvedData.sampleProjects.map((p) => ({ ...p })),
-    extraSkillsText: (overrides?.extraSkills || []).join(', '),
-    extraAchievementTitle: '',
-    extraAchievementIssuer: '',
-    extraAchievementDate: '',
-  }));
-
-  useEffect(() => {
-    if (!isOpen) return undefined;
-    setDraft({
+  const buildInitialDraft = () => {
+    const rawParagraphs =
+      Array.isArray(overrides?.aboutParagraphs) && overrides.aboutParagraphs.length > 0
+        ? overrides.aboutParagraphs
+        : portfolioDefaults.aboutData.paragraphs;
+    return {
       bimSchedule: { ...resolvedData.bimSchedule },
       personalInfo: { ...resolvedData.personalInfo },
-      aboutParagraph0: resolvedData.aboutData.paragraphs[0] || '',
-      aboutParagraph1: resolvedData.aboutData.paragraphs[1] || '',
+      aboutParagraph0: rawParagraphs[0] || '',
+      aboutParagraph1: rawParagraphs[1] || '',
       semesterResults: { ...(overrides?.semesterResults || {}) },
       sampleProjects: resolvedData.sampleProjects.map((p) => ({ ...p })),
       extraSkillsText: (overrides?.extraSkills || []).join(', '),
       extraAchievementTitle: '',
       extraAchievementIssuer: '',
       extraAchievementDate: '',
-    });
+    };
+  };
 
+  const [draft, setDraft] = useState(buildInitialDraft);
+
+  useEffect(() => {
+    if (isOpen && !wasOpenRef.current) {
+      setDraft(buildInitialDraft());
+    }
+    wasOpenRef.current = isOpen;
+
+    if (!isOpen) return undefined;
     const onKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, onClose, overrides, resolvedData]);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 

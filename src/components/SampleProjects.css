@@ -35,16 +35,11 @@
 }
 
 .sample-thumb-glow {
-  position: absolute;
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.22), transparent 68%);
-  pointer-events: none;
+  display: none;
 }
 
 .sample-thumb-icon {
-  color: var(--accent-cyan);
+  color: var(--accent-primary);
   position: relative;
   z-index: 1;
 }
@@ -55,9 +50,9 @@
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
-  color: var(--accent-purple);
-  background: rgba(139, 92, 246, 0.14);
-  border: 1px solid var(--border-purple);
+  color: var(--accent-primary);
+  background: var(--gradient-subtle);
+  border: 1px solid var(--border-accent);
   padding: 5px 12px;
   border-radius: 999px;
 }

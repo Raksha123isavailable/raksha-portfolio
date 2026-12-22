@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 
 /**
- * Tracks the currently visible section for navigation highlighting
- * and triggers smooth reveal animations as sections enter the viewport.
+ * Tracks the currently visible section for navigation highlighting once main content mounts.
  */
-export function useScrollSpy(sectionIds) {
+export function useScrollSpy(sectionIds, isReady = true) {
   const [activeId, setActiveId] = useState(sectionIds[0] || 'home');
 
   useEffect(() => {
+    if (!isReady) return undefined;
+
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 130;
 
@@ -23,30 +24,7 @@ export function useScrollSpy(sectionIds) {
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [sectionIds]);
-
-  useEffect(() => {
-    const revealElements = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) {
-      revealElements.forEach((el) => el.classList.add('is-visible'));
-      return undefined;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.01, rootMargin: '120px 0px 120px 0px' }
-    );
-
-    revealElements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+  }, [sectionIds, isReady]);
 
   return activeId;
 }
