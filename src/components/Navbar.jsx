@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Command, FileDown, Menu, Moon, SlidersHorizontal, Sun, X } from 'lucide-react';
 import { navLinks, personalInfo as defaultPersonalInfo } from '../data/portfolioData';
 import './Navbar.css';
@@ -6,7 +6,6 @@ import './Navbar.css';
 export function Navbar({
   personalInfo = defaultPersonalInfo,
   activeId,
-  onNavigate,
   onDownloadCV,
   onOpenPalette,
   onOpenCustomizer,
@@ -14,39 +13,50 @@ export function Navbar({
   onToggleTheme,
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
-  const handleTabSelect = (id) => {
+  useEffect(() => {
+    const onScroll = () => {
+      const docHeight =
+        document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+      setScrollProgress(pct);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const handleLinkClick = () => {
     setMenuOpen(false);
-    onNavigate?.(id);
   };
 
   return (
     <header className="navbar navbar-scrolled">
+      <div
+        className="scroll-progress-bar"
+        style={{ width: `${scrollProgress}%` }}
+        aria-hidden="true"
+      />
+
       <div className="container navbar-inner">
-        <button
-          type="button"
-          className="navbar-brand"
-          aria-label="Go to Home view"
-          onClick={() => handleTabSelect('home')}
-        >
+        <a href="#home" className="navbar-brand" aria-label="Go to top">
           <span className="brand-badge">{personalInfo.initials}</span>
           <span className="brand-text">
             {personalInfo.fullName}
             <span className="brand-sub">BIM • Pokhara</span>
           </span>
-        </button>
+        </a>
 
         <nav className="navbar-links" aria-label="Primary navigation">
           {navLinks.map((link) => (
-            <button
+            <a
               key={link.id}
-              type="button"
+              href={`#${link.id}`}
               className={`nav-link ${activeId === link.id ? 'active' : ''}`}
-              aria-current={activeId === link.id ? 'page' : undefined}
-              onClick={() => handleTabSelect(link.id)}
             >
               {link.label}
-            </button>
+            </a>
           ))}
         </nav>
 
@@ -101,20 +111,20 @@ export function Navbar({
       <div className={`mobile-drawer ${menuOpen ? 'open' : ''}`}>
         <nav className="mobile-drawer-nav" aria-label="Mobile navigation">
           {navLinks.map((link) => (
-            <button
+            <a
               key={link.id}
-              type="button"
+              href={`#${link.id}`}
               className={`mobile-nav-link ${activeId === link.id ? 'active' : ''}`}
-              onClick={() => handleTabSelect(link.id)}
+              onClick={handleLinkClick}
             >
               {link.label}
-            </button>
+            </a>
           ))}
           <button
             type="button"
             className="btn btn-secondary mobile-cv-btn"
             onClick={() => {
-              setMenuOpen(false);
+              handleLinkClick();
               onOpenCustomizer?.();
             }}
           >
@@ -133,7 +143,7 @@ export function Navbar({
             type="button"
             className="btn btn-primary mobile-cv-btn"
             onClick={() => {
-              setMenuOpen(false);
+              handleLinkClick();
               onDownloadCV();
             }}
           >

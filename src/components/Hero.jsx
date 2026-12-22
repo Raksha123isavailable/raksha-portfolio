@@ -1,39 +1,20 @@
-import React, { Component, Suspense, lazy, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
   Award,
+  ChevronDown,
   FileDown,
   Github,
   GraduationCap,
   Linkedin,
   Mail,
   MapPin,
-  Sparkles,
-  Trophy,
 } from 'lucide-react';
 import { isPlaceholderValue, personalInfo as defaultPersonalInfo } from '../data/portfolioData';
 import { MagneticButton } from './MagneticButton';
 import './Hero.css';
-
-const RosePetals3D = lazy(() => import('./RosePetals3D'));
-
-class PetalErrorBoundary extends Component {
-  constructor(props) {
-    super(props);
-    this.state = { hasError: false };
-  }
-
-  static getDerivedStateFromError() {
-    return { hasError: true };
-  }
-
-  render() {
-    if (this.state.hasError) return null;
-    return this.props.children;
-  }
-}
 
 const rotatingIdentities = [
   'BIM Student • Aspiring Software Developer • Technology Enthusiast',
@@ -55,16 +36,16 @@ export function Hero({
       sub: `${personalInfo.college}, TU`,
       icon: GraduationCap,
       accent: 'cyan',
-      tabId: 'academics',
+      targetId: 'academics',
     },
     {
       id: 'topper',
       label: 'University Honor',
       value: 'Nepal Topper (2083)',
       sub: `3rd Semester • ${personalInfo.university}`,
-      icon: Trophy,
+      icon: TrophyIcon,
       accent: 'amber',
-      tabId: 'academics',
+      targetId: 'academics',
     },
     {
       id: 'hackathon',
@@ -73,7 +54,7 @@ export function Hero({
       sub: 'Codefest Gandaki • Hult Organizing Team',
       icon: Award,
       accent: 'rose',
-      tabId: 'achievements',
+      targetId: 'achievements',
     },
     {
       id: 'location',
@@ -82,7 +63,7 @@ export function Hero({
       sub: 'React, Python, PHP, Java & SQLite',
       icon: MapPin,
       accent: 'purple',
-      tabId: 'skills',
+      targetId: 'skills',
     },
   ];
 
@@ -137,15 +118,51 @@ export function Hero({
   return (
     <section ref={heroRef} id="home" className="hero-section">
       <div className="container hero-grid">
+        {/* Profile Photo First */}
+        <div
+          className="hero-visual gsap-hero-stagger"
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+        >
+          <div
+            className={`hero-popout-stage ${tilt.hovered ? 'is-hovered' : ''}`}
+            style={{
+              transform: `perspective(1100px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
+            }}
+          >
+            <div className="hero-photo-frame card">
+              <div className="hero-photo-stage-box">
+                <div className="hero-photo-backdrop-slot" aria-hidden="true" />
+
+                <div className="hero-photo-popout-wrapper">
+                  <div className="hero-photo-crop">
+                    <img
+                      src={personalInfo.profileImage}
+                      alt={`${personalInfo.fullName} portrait`}
+                      className="hero-photo-img"
+                    />
+                  </div>
+                  <div className="photo-shine-sweep" aria-hidden="true" />
+                </div>
+              </div>
+
+              <div className="hero-portrait-caption">
+                <strong className="portrait-name-tag">{personalInfo.fullName}</strong>
+                <span className="portrait-honor-tag">3rd Sem Nepal Topper • 2083</span>
+                <p>
+                  {personalInfo.college} • {personalInfo.university}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Hero Introduction & Animated Info Cards */}
         <div className="hero-content">
           <div className="hero-top-badges gsap-hero-stagger">
             <span className="hero-status-live">
               <span className="pulse-dot" aria-hidden="true" />
               <span>{personalInfo.availabilityBadge || 'Pokhara, Nepal • Open to Internships'}</span>
-            </span>
-            <span className="hero-rose-badge">
-              <Sparkles size={13} />
-              <span>{personalInfo.fullName} • Portfolio</span>
             </span>
           </div>
 
@@ -175,19 +192,27 @@ export function Hero({
             <strong>Community Issue Tracker</strong>.
           </p>
 
-          {/* Animated Colorful Detail Cards */}
           <div className="hero-info-cards gsap-hero-stagger">
             {animatedInfoCards.map((card, index) => {
               const Icon = card.icon;
               return (
-                <motion.button
+                <motion.a
                   key={card.id}
-                  type="button"
+                  href={`#${card.targetId}`}
                   className={`hero-info-card accent-${card.accent}`}
-                  onClick={() => onNavigate?.(card.tabId)}
+                  onClick={(e) => {
+                    if (onNavigate) {
+                      e.preventDefault();
+                      onNavigate(card.targetId);
+                    }
+                  }}
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.12 + index * 0.08, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{
+                    delay: 0.1 + index * 0.07,
+                    duration: 0.45,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   whileHover={{ y: -4, scale: 1.015 }}
                   whileTap={{ scale: 0.985 }}
                 >
@@ -199,22 +224,34 @@ export function Hero({
                     <strong className="hero-info-value">{card.value}</strong>
                     <span className="hero-info-sub">{card.sub}</span>
                   </span>
-                </motion.button>
+                </motion.a>
               );
             })}
           </div>
 
           <div className="hero-actions gsap-hero-stagger">
             <MagneticButton
+              href="#featured-project"
               className="btn btn-primary btn-hero-lg"
-              onClick={() => onNavigate?.('featured-project')}
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('featured-project');
+                }
+              }}
             >
               <span>Explore My Work</span>
               <ArrowRight size={18} />
             </MagneticButton>
             <MagneticButton
+              href="#contact"
               className="btn btn-secondary btn-hero-lg"
-              onClick={() => onNavigate?.('contact')}
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('contact');
+                }
+              }}
             >
               <Mail size={18} />
               <span>Let&apos;s Connect</span>
@@ -268,52 +305,26 @@ export function Hero({
             </button>
           </div>
         </div>
-
-        {/* 3D Flowing Red Rose Petals + Pop-Out Portrait */}
-        <div
-          className="hero-visual gsap-hero-stagger"
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-        >
-          <div
-            className={`hero-popout-stage ${tilt.hovered ? 'is-hovered' : ''}`}
-            style={{
-              transform: `perspective(1100px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
-            }}
-          >
-            <div className="hero-photo-frame card">
-              <div className="hero-photo-stage-box">
-                <div className="hero-photo-backdrop-slot" aria-hidden="true" />
-
-                <div className="hero-photo-popout-wrapper">
-                  <div className="hero-photo-crop">
-                    <img
-                      src={personalInfo.profileImage}
-                      alt={`${personalInfo.fullName} portrait`}
-                      className="hero-photo-img"
-                    />
-                  </div>
-                  <div className="photo-shine-sweep" aria-hidden="true" />
-                </div>
-
-                {/* Live Three.js 3D Flowing Red Rose Petals over portrait */}
-                <div className="hero-rose-overlay" aria-hidden="true">
-                  <PetalErrorBoundary>
-                    <Suspense fallback={null}>
-                      <RosePetals3D />
-                    </Suspense>
-                  </PetalErrorBoundary>
-                </div>
-              </div>
-
-              <div className="hero-portrait-caption">
-                <span className="portrait-honor-tag">3rd Sem Nepal Topper • 2083</span>
-                <p>{personalInfo.college} • {personalInfo.university}</p>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
+
+      <a
+        href="#about"
+        className="hero-scroll-down"
+        aria-label="Scroll down to About section"
+        onClick={(e) => {
+          if (onNavigate) {
+            e.preventDefault();
+            onNavigate('about');
+          }
+        }}
+      >
+        <span>Scroll down to explore</span>
+        <ChevronDown size={16} className="scroll-down-chevron" />
+      </a>
     </section>
   );
+}
+
+function TrophyIcon(props) {
+  return <Award {...props} />;
 }

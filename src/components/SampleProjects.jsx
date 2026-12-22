@@ -1,11 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Code, ExternalLink, FolderKanban, Github, Layers } from 'lucide-react';
-import { sampleProjects } from '../data/portfolioData';
+import { sampleProjects as defaultSampleProjects } from '../data/portfolioData';
 import { Tilt3DCard } from './Tilt3DCard';
 import './SampleProjects.css';
 
-export function SampleProjects({ onExternalAction }) {
+export function SampleProjects({
+  sampleProjects = defaultSampleProjects,
+  onExternalAction,
+}) {
   return (
     <section id="more-projects" className="section section-alt">
       <div className="container">
@@ -13,7 +16,7 @@ export function SampleProjects({ onExternalAction }) {
           className="section-header"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: true, amount: 0.08 }}
           transition={{ duration: 0.6 }}
         >
           <span className="section-kicker">
@@ -37,7 +40,7 @@ export function SampleProjects({ onExternalAction }) {
                 key={project.id}
                 initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.08 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
               >
                 <Tilt3DCard

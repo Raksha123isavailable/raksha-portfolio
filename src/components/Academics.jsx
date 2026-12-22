@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { Award, Building2, Calendar, CheckCircle2, GraduationCap, MapPin } from 'lucide-react';
 import { academicData as defaultAcademicData } from '../data/portfolioData';
@@ -24,15 +24,8 @@ function AcademicStatCard({ item }) {
   );
 }
 
-const formalIds = new Set(['bim', 'grade-12', 'see']);
-
 export function Academics({ academicData = defaultAcademicData }) {
-  const [timelineTab, setTimelineTab] = useState('formal');
   const { distinctionsPanel, semesterRecords = [] } = academicData;
-
-  const visibleTimeline = academicData.timeline.filter((entry) =>
-    timelineTab === 'formal' ? formalIds.has(entry.id) : !formalIds.has(entry.id)
-  );
 
   return (
     <section id="academics" className="section">
@@ -56,7 +49,7 @@ export function Academics({ academicData = defaultAcademicData }) {
           </p>
         </motion.div>
 
-        {/* Academic Performance Cards with 3D Tilt + Count-Up Animation */}
+        {/* Academic Performance Cards */}
         <motion.div
           className="academic-highlights-grid"
           initial={{ opacity: 0, y: 14 }}
@@ -68,61 +61,108 @@ export function Academics({ academicData = defaultAcademicData }) {
           ))}
         </motion.div>
 
-        {/* Education Timeline + Academic Distinctions */}
+        {/* Full Education Timeline + Academic Distinctions + 1st–8th Sem Tracker */}
         <div className="academics-split">
           <div className="timeline-panel">
-            <div className="timeline-panel-head">
-              <h3 className="subsection-heading">
-                <Award size={18} />
-                <span>Milestone Timeline</span>
-              </h3>
+            <h3 className="subsection-heading">
+              <Award size={18} />
+              <span>Education &amp; Campus Timeline</span>
+            </h3>
 
-              <div className="academics-filter-tabs" role="tablist" aria-label="Timeline filter">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={timelineTab === 'formal'}
-                  className={`timeline-filter-btn ${timelineTab === 'formal' ? 'active' : ''}`}
-                  onClick={() => setTimelineTab('formal')}
+            <div className="timeline-list">
+              {academicData.timeline.map((entry) => (
+                <Tilt3DCard
+                  key={entry.id}
+                  as="article"
+                  className="timeline-item card card-interactive"
+                  maxTilt={4}
+                  scale={1.01}
                 >
-                  Degrees &amp; School
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={timelineTab === 'events'}
-                  className={`timeline-filter-btn ${timelineTab === 'events' ? 'active' : ''}`}
-                  onClick={() => setTimelineTab('events')}
-                >
-                  Hackathon &amp; Hult Prize
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={timelineTab === 'semesters'}
-                  className={`timeline-filter-btn ${timelineTab === 'semesters' ? 'active' : ''}`}
-                  onClick={() => setTimelineTab('semesters')}
-                >
-                  1st–8th Sem Tracker
-                </button>
-              </div>
+                  <div className="timeline-marker" aria-hidden="true" />
+                  <div className="timeline-top">
+                    <span className="timeline-period">
+                      <Calendar size={13} />
+                      <span>{entry.period}</span>
+                    </span>
+                    <span className="timeline-status">{entry.status}</span>
+                  </div>
+
+                  <h4>{entry.title}</h4>
+
+                  <div className="timeline-institution">
+                    <span>
+                      <Building2 size={14} />
+                      {entry.institution}
+                    </span>
+                    {entry.affiliation && <span>• {entry.affiliation}</span>}
+                    <span>
+                      <MapPin size={14} />
+                      {entry.location}
+                    </span>
+                  </div>
+
+                  <p className="timeline-description">{entry.description}</p>
+
+                  <ul className="timeline-highlights">
+                    {entry.highlights.map((hl) => (
+                      <li key={hl}>
+                        <CheckCircle2 size={14} />
+                        <span>{hl}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </Tilt3DCard>
+              ))}
             </div>
+          </div>
 
-            {timelineTab === 'semesters' ? (
-              <div className="semester-grid tracker-view">
+          <div className="academics-side-stack">
+            <Tilt3DCard className="semesters-panel card" maxTilt={4} scale={1.01}>
+              <div className="semesters-header">
+                <div>
+                  <h3 className="subsection-heading">{distinctionsPanel.title}</h3>
+                  <p className="semesters-note">{distinctionsPanel.summary}</p>
+                </div>
+              </div>
+
+              <div className="semester-grid">
+                {distinctionsPanel.cards.map((cardItem) => (
+                  <div
+                    key={cardItem.title}
+                    className={`semester-card ${cardItem.highlight ? 'is-current' : ''}`}
+                  >
+                    <div className="semester-top">
+                      <span className="semester-name">{cardItem.title}</span>
+                      <span className={`semester-badge ${cardItem.highlight ? 'current' : ''}`}>
+                        {cardItem.badge}
+                      </span>
+                    </div>
+                    <div className="semester-result">{cardItem.detail}</div>
+                  </div>
+                ))}
+              </div>
+            </Tilt3DCard>
+
+            <Tilt3DCard className="semesters-panel card" maxTilt={4} scale={1.01}>
+              <div className="semesters-header">
+                <div>
+                  <h3 className="subsection-heading">BIM Semester Tracker (1st – 8th)</h3>
+                  <p className="semesters-note">
+                    Automatically advances each semester and updates via Portfolio Studio.
+                  </p>
+                </div>
+              </div>
+
+              <div className="semester-grid">
                 {semesterRecords.map((rec) => (
                   <div
                     key={rec.semester}
-                    className={`semester-card ${
-                      rec.status === 'Current' ? 'is-current' : ''
-                    }`}
+                    className={`semester-card ${rec.status === 'Current' ? 'is-current' : ''}`}
                   >
                     <div className="semester-top">
                       <span className="semester-name">{rec.name}</span>
                       <span
-                        className={`semester-badge ${
-                          rec.status === 'Current' ? 'current' : ''
-                        }`}
+                        className={`semester-badge ${rec.status === 'Current' ? 'current' : ''}`}
                       >
                         {rec.status}
                       </span>
@@ -131,80 +171,8 @@ export function Academics({ academicData = defaultAcademicData }) {
                   </div>
                 ))}
               </div>
-            ) : (
-              <div className="timeline-list">
-                {visibleTimeline.map((entry) => (
-                  <Tilt3DCard
-                    key={entry.id}
-                    as="article"
-                    className="timeline-item card card-interactive"
-                    maxTilt={4}
-                    scale={1.01}
-                  >
-                    <div className="timeline-marker" aria-hidden="true" />
-                    <div className="timeline-top">
-                      <span className="timeline-period">
-                        <Calendar size={13} />
-                        <span>{entry.period}</span>
-                      </span>
-                      <span className="timeline-status">{entry.status}</span>
-                    </div>
-
-                    <h4>{entry.title}</h4>
-
-                    <div className="timeline-institution">
-                      <span>
-                        <Building2 size={14} />
-                        {entry.institution}
-                      </span>
-                      {entry.affiliation && <span>• {entry.affiliation}</span>}
-                      <span>
-                        <MapPin size={14} />
-                        {entry.location}
-                      </span>
-                    </div>
-
-                    <p className="timeline-description">{entry.description}</p>
-
-                    <ul className="timeline-highlights">
-                      {entry.highlights.map((hl) => (
-                        <li key={hl}>
-                          <CheckCircle2 size={14} />
-                          <span>{hl}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </Tilt3DCard>
-                ))}
-              </div>
-            )}
+            </Tilt3DCard>
           </div>
-
-          <Tilt3DCard className="semesters-panel card" maxTilt={4} scale={1.01}>
-            <div className="semesters-header">
-              <div>
-                <h3 className="subsection-heading">{distinctionsPanel.title}</h3>
-                <p className="semesters-note">{distinctionsPanel.summary}</p>
-              </div>
-            </div>
-
-            <div className="semester-grid">
-              {distinctionsPanel.cards.map((cardItem) => (
-                <div
-                  key={cardItem.title}
-                  className={`semester-card ${cardItem.highlight ? 'is-current' : ''}`}
-                >
-                  <div className="semester-top">
-                    <span className="semester-name">{cardItem.title}</span>
-                    <span className={`semester-badge ${cardItem.highlight ? 'current' : ''}`}>
-                      {cardItem.badge}
-                    </span>
-                  </div>
-                  <div className="semester-result">{cardItem.detail}</div>
-                </div>
-              ))}
-            </div>
-          </Tilt3DCard>
         </div>
       </div>
     </section>

@@ -1,9 +1,9 @@
 import React from 'react';
-import { Home, Github, Linkedin, Mail } from 'lucide-react';
-import { navLinks, personalInfo } from '../data/portfolioData';
+import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
+import { navLinks, personalInfo as defaultPersonalInfo } from '../data/portfolioData';
 import './Footer.css';
 
-export function Footer({ onExternalAction, onNavigate }) {
+export function Footer({ personalInfo = defaultPersonalInfo, onExternalAction }) {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -20,14 +20,9 @@ export function Footer({ onExternalAction, onNavigate }) {
 
         <nav className="footer-nav" aria-label="Footer navigation">
           {navLinks.map((link) => (
-            <button
-              key={link.id}
-              type="button"
-              className="footer-nav-btn"
-              onClick={() => onNavigate?.(link.id)}
-            >
+            <a key={link.id} href={`#${link.id}`}>
               {link.label}
-            </button>
+            </a>
           ))}
         </nav>
 
@@ -56,15 +51,10 @@ export function Footer({ onExternalAction, onNavigate }) {
             </button>
           </div>
 
-          <button
-            type="button"
-            className="back-to-top"
-            aria-label="Return to Home view"
-            onClick={() => onNavigate?.('home')}
-          >
-            <Home size={15} />
-            <span>Back to Home</span>
-          </button>
+          <a href="#home" className="back-to-top" aria-label="Back to top">
+            <ArrowUp size={15} />
+            <span>Back to top</span>
+          </a>
         </div>
       </div>
 

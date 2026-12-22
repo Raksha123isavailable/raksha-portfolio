@@ -207,6 +207,12 @@
 }
 
 /* Semester Panel */
+.academics-side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
 .semesters-panel {
   padding: 26px;
 }

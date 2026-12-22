@@ -1,12 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Info, X } from 'lucide-react';
+import { MotionConfig } from 'framer-motion';
+import { Info, X } from 'lucide-react';
 import { isPlaceholderValue, navLinks, portfolioDefaults } from './data/portfolioData';
 import {
   loadStoredOverrides,
   resolvePortfolioData,
   saveStoredOverrides,
 } from './utils/portfolioEngine';
+import { useScrollSpy } from './hooks/useScrollSpy';
 import { BackgroundLayers } from './components/BackgroundLayers';
 import { CommandPalette } from './components/CommandPalette';
 import { Navbar } from './components/Navbar';
@@ -15,12 +16,15 @@ import { About } from './components/About';
 import { Academics } from './components/Academics';
 import { Skills } from './components/Skills';
 import { FeaturedProject } from './components/FeaturedProject';
+import { SampleProjects } from './components/SampleProjects';
 import { Achievements } from './components/Achievements';
 import { Contact } from './components/Contact';
+import { Footer } from './components/Footer';
 import { PortfolioCustomizer } from './components/PortfolioCustomizer';
 
 export function App() {
-  const [activeTab, setActiveTab] = useState('home');
+  const sectionIds = useMemo(() => navLinks.map((link) => link.id), []);
+  const activeId = useScrollSpy(sectionIds);
   const [toast, setToast] = useState(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [customizerOpen, setCustomizerOpen] = useState(false);
@@ -74,62 +78,30 @@ export function App() {
   const handleResetOverrides = useCallback(() => {
     setOverrides(null);
     saveStoredOverrides(null);
-    showToast('Defaults Restored', 'Portfolio reset to default settings with automatic semester progression.');
+    showToast(
+      'Defaults Restored',
+      'Portfolio reset to default settings with automatic semester progression.'
+    );
   }, [showToast]);
 
-  const navigateTo = useCallback((tabId) => {
-    const exists = navLinks.some((link) => link.id === tabId);
-    if (exists) {
-      setActiveTab(tabId);
-      window.scrollTo({ top: 0, behavior: 'auto' });
+  const scrollToSection = useCallback((sectionId) => {
+    const target = document.getElementById(sectionId);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }, []);
 
-  const currentIndex = navLinks.findIndex((link) => link.id === activeTab);
-
-  const goPrev = useCallback(() => {
-    const prevIdx = (currentIndex - 1 + navLinks.length) % navLinks.length;
-    navigateTo(navLinks[prevIdx].id);
-  }, [currentIndex, navigateTo]);
-
-  const goNext = useCallback(() => {
-    const nextIdx = (currentIndex + 1) % navLinks.length;
-    navigateTo(navLinks[nextIdx].id);
-  }, [currentIndex, navigateTo]);
-
-  // Global Ctrl+K shortcut & Left/Right arrow tab navigation
+  // Global Ctrl+K / Cmd+K shortcut for Quick Command Palette
   useEffect(() => {
     const onKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setPaletteOpen((prev) => !prev);
-        return;
-      }
-
-      const tag = document.activeElement?.tagName;
-      const isModalOpen = Boolean(document.querySelector('[role="dialog"]'));
-      const isTabFocused = document.activeElement?.getAttribute('role') === 'tab';
-      if (
-        tag === 'INPUT' ||
-        tag === 'TEXTAREA' ||
-        tag === 'SELECT' ||
-        paletteOpen ||
-        customizerOpen ||
-        isModalOpen ||
-        isTabFocused
-      ) {
-        return;
-      }
-
-      if (e.key === 'ArrowRight') {
-        goNext();
-      } else if (e.key === 'ArrowLeft') {
-        goPrev();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [goNext, goPrev, paletteOpen, customizerOpen]);
+  }, []);
 
   const handleExternalAction = useCallback(
     (url, label) => {
@@ -165,59 +137,6 @@ export function App() {
     document.body.removeChild(link);
   }, [personalInfo.cvUrl, personalInfo.fullName, showToast]);
 
-  const renderActiveView = () => {
-    switch (activeTab) {
-      case 'home':
-        return (
-          <Hero
-            personalInfo={personalInfo}
-            onExternalAction={handleExternalAction}
-            onDownloadCV={handleDownloadCV}
-            onNavigate={navigateTo}
-          />
-        );
-      case 'about':
-        return <About aboutData={aboutData} personalInfo={personalInfo} />;
-      case 'academics':
-        return <Academics academicData={academicData} />;
-      case 'skills':
-        return <Skills skillCategories={skillCategories} />;
-      case 'featured-project':
-        return (
-          <FeaturedProject
-            featuredProject={featuredProject}
-            sampleProjects={sampleProjects}
-            onExternalAction={handleExternalAction}
-          />
-        );
-      case 'achievements':
-        return (
-          <Achievements
-            achievementsSummary={achievementsSummary}
-            certificateShowcase={certificateShowcase}
-          />
-        );
-      case 'contact':
-        return (
-          <Contact
-            personalInfo={personalInfo}
-            onExternalAction={handleExternalAction}
-            onDownloadCV={handleDownloadCV}
-            onNotify={showToast}
-          />
-        );
-      default:
-        return (
-          <Hero
-            personalInfo={personalInfo}
-            onExternalAction={handleExternalAction}
-            onDownloadCV={handleDownloadCV}
-            onNavigate={navigateTo}
-          />
-        );
-    }
-  };
-
   return (
     <MotionConfig reducedMotion="user">
       <div className="app-shell">
@@ -225,8 +144,7 @@ export function App() {
 
         <Navbar
           personalInfo={personalInfo}
-          activeId={activeTab}
-          onNavigate={navigateTo}
+          activeId={activeId}
           onDownloadCV={handleDownloadCV}
           onOpenPalette={() => setPaletteOpen(true)}
           onOpenCustomizer={() => setCustomizerOpen(true)}
@@ -234,68 +152,42 @@ export function App() {
           onToggleTheme={toggleTheme}
         />
 
-        <main className="viewport-stage">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeTab}
-              className="view-panel"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            >
-              {renderActiveView()}
-            </motion.div>
-          </AnimatePresence>
+        <main>
+          <Hero
+            personalInfo={personalInfo}
+            onExternalAction={handleExternalAction}
+            onDownloadCV={handleDownloadCV}
+            onNavigate={scrollToSection}
+          />
+          <About aboutData={aboutData} personalInfo={personalInfo} />
+          <Academics academicData={academicData} />
+          <Skills skillCategories={skillCategories} />
+          <FeaturedProject
+            featuredProject={featuredProject}
+            onExternalAction={handleExternalAction}
+          />
+          <SampleProjects
+            sampleProjects={sampleProjects}
+            onExternalAction={handleExternalAction}
+          />
+          <Achievements
+            achievementsSummary={achievementsSummary}
+            certificateShowcase={certificateShowcase}
+          />
+          <Contact
+            personalInfo={personalInfo}
+            onExternalAction={handleExternalAction}
+            onDownloadCV={handleDownloadCV}
+            onNotify={showToast}
+          />
         </main>
 
-        {/* Bottom No-Scroll Page Switcher Dock */}
-        <nav className="page-dock" aria-label="Switch portfolio page">
-          <button
-            type="button"
-            className="dock-arrow-btn"
-            onClick={goPrev}
-            aria-label="Previous page"
-            title="Previous page"
-          >
-            <ChevronLeft size={16} />
-          </button>
-
-          <div className="dock-pills" role="tablist" aria-label="Portfolio sections">
-            {navLinks.map((link) => (
-              <button
-                key={link.id}
-                type="button"
-                role="tab"
-                aria-selected={activeTab === link.id}
-                className={`dock-pill ${activeTab === link.id ? 'active' : ''}`}
-                onClick={() => navigateTo(link.id)}
-              >
-                {link.label}
-              </button>
-            ))}
-          </div>
-
-          <span className="dock-counter">
-            {currentIndex + 1} / {navLinks.length} • {navLinks[currentIndex]?.label}
-          </span>
-
-          <button
-            type="button"
-            className="dock-arrow-btn"
-            onClick={goNext}
-            aria-label="Next page"
-            title="Next page"
-          >
-            <ChevronRight size={16} />
-          </button>
-        </nav>
+        <Footer personalInfo={personalInfo} onExternalAction={handleExternalAction} />
 
         <CommandPalette
           personalInfo={personalInfo}
           isOpen={paletteOpen}
           onClose={() => setPaletteOpen(false)}
-          onNavigate={navigateTo}
           onOpenCustomizer={() => setCustomizerOpen(true)}
           onExternalAction={handleExternalAction}
           onDownloadCV={handleDownloadCV}

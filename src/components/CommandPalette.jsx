@@ -21,7 +21,6 @@ export function CommandPalette({
   personalInfo = defaultPersonalInfo,
   isOpen,
   onClose,
-  onNavigate,
   onOpenCustomizer,
   onExternalAction,
   onDownloadCV,
@@ -45,31 +44,31 @@ export function CommandPalette({
 
   const actions = useMemo(
     () => [
-      { id: 'home', label: 'Go to Home & 3D Petal Portrait', group: 'Navigate', icon: Home, tabId: 'home' },
-      { id: 'about', label: 'About Raksha Chhetri', group: 'Navigate', icon: User, tabId: 'about' },
+      { id: 'home', label: 'Go to Top & Profile Portrait', group: 'Navigate', icon: Home, href: '#home' },
+      { id: 'about', label: 'About Raksha Chhetri', group: 'Navigate', icon: User, href: '#about' },
       {
         id: 'academics',
         label: 'Academic Journey & Nepal Topper (2083)',
         group: 'Navigate',
         icon: GraduationCap,
-        tabId: 'academics',
+        href: '#academics',
       },
-      { id: 'skills', label: 'Technical Skills & Stack', group: 'Navigate', icon: Code2, tabId: 'skills' },
+      { id: 'skills', label: 'Technical Skills & Stack', group: 'Navigate', icon: Code2, href: '#skills' },
       {
         id: 'project',
         label: 'Interactive Community Issue Tracker Demo',
         group: 'Navigate',
         icon: FolderGit2,
-        tabId: 'featured-project',
+        href: '#featured-project',
       },
       {
         id: 'achievements',
         label: 'Verified Certificates (Codefest 2026 & Hult Prize)',
         group: 'Navigate',
         icon: Award,
-        tabId: 'achievements',
+        href: '#achievements',
       },
-      { id: 'contact', label: 'Contact & Send Message', group: 'Navigate', icon: Mail, tabId: 'contact' },
+      { id: 'contact', label: 'Contact & Send Message', group: 'Navigate', icon: Mail, href: '#contact' },
       {
         id: 'copy-email',
         label: `Copy Email (${personalInfo.email})`,
@@ -106,7 +105,15 @@ export function CommandPalette({
         run: () => onDownloadCV(),
       },
     ],
-    [onDownloadCV, onExternalAction, onNotify, onOpenCustomizer, personalInfo.email, personalInfo.github, personalInfo.githubUsername]
+    [
+      onDownloadCV,
+      onExternalAction,
+      onNotify,
+      onOpenCustomizer,
+      personalInfo.email,
+      personalInfo.github,
+      personalInfo.githubUsername,
+    ]
   );
 
   const filtered = useMemo(() => {
@@ -122,8 +129,9 @@ export function CommandPalette({
 
   const triggerItem = (item) => {
     onClose();
-    if (item.tabId) {
-      onNavigate?.(item.tabId);
+    if (item.href) {
+      const target = document.querySelector(item.href);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
       return;
     }
     if (item.run) item.run();
@@ -190,7 +198,7 @@ export function CommandPalette({
 
         <div className="cmd-footer">
           <span>Tip: Press Esc to close</span>
-          <span>Raksha Chhetri • Interactive Portfolio</span>
+          <span>Ctrl + K</span>
         </div>
       </div>
     </div>
