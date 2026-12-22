@@ -77,8 +77,8 @@ export function About({
                   <span className="info-val">Nepal Topper (2083)</span>
                 </div>
                 <AnimatedStat target={3.4} decimals={2} suffix=" GPA" label="+2 Science" />
-                <AnimatedStat target={15} decimals={0} suffix="+" label="Technical Skills" />
-                <AnimatedStat target={11} decimals={0} suffix="+" label="Major Project Features" />
+                <AnimatedStat target={3.65} decimals={2} suffix=" GPA" label="SEE (2078 BS)" />
+                <AnimatedStat target={11} decimals={0} suffix=" Features" label="Issue Tracker" />
               </div>
             </Tilt3DCard>
           </motion.div>

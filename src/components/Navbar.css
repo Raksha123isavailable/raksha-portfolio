@@ -49,8 +49,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--text-primary);
-  color: var(--bg-primary);
+  background: var(--gradient-brand);
+  color: #ffffff;
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 0.86rem;

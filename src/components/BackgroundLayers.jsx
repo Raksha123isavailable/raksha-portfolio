@@ -1,8 +1,15 @@
 import React from 'react';
 
 /**
- * Clean, solid architectural canvas — zero AI gradients or glowing overlays.
+ * Tactile Studio Backdrop
+ * Delicate daylight washes paired with subtle architectural drafting dots —
+ * completely static, clean, and unmistakably human-crafted.
  */
 export function BackgroundLayers() {
-  return null;
+  return (
+    <>
+      <div className="studio-backdrop" aria-hidden="true" />
+      <div className="studio-drafting-dots" aria-hidden="true" />
+    </>
+  );
 }

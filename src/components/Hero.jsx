@@ -58,19 +58,22 @@ export function Hero({
   return (
     <section id="home" className="hero-section">
       <div className="container hero-grid">
-        {/* Profile Portrait First */}
+        {/* Profile Portrait First — Crisp Circular Framing */}
         <div className="hero-visual">
           <figure className="hero-photo-frame card">
-            <div className="hero-photo-crop">
-              <img
-                src={personalInfo.profileImage}
-                alt={`${personalInfo.fullName} portrait`}
-                className="hero-photo-img"
-              />
+            <div className="hero-photo-ring">
+              <div className="hero-photo-crop">
+                <img
+                  src={personalInfo.profileImage}
+                  alt={`${personalInfo.fullName} portrait`}
+                  className="hero-photo-img"
+                />
+              </div>
             </div>
 
             <figcaption className="hero-portrait-caption">
               <strong className="portrait-name-tag">{personalInfo.fullName}</strong>
+              <span className="portrait-role-tag">BIM {personalInfo.currentSemester} • Pokhara, Nepal</span>
               <span className="portrait-honor-tag">3rd Semester Nepal Topper • 2083 BS</span>
               <p>
                 {personalInfo.college} • {personalInfo.university}
@@ -98,10 +101,11 @@ export function Hero({
           </h1>
 
           <p className="hero-description">
-            I am <strong>{personalInfo.fullName}</strong>, a {personalInfo.currentSemester} BIM
-            student at <strong>{personalInfo.college}</strong> in Pokhara. I enjoy building clear,
-            dependable web applications and relational databases — including my major academic
-            project, the <strong>Community Issue Tracker</strong>.
+            I am <strong>{personalInfo.fullName}</strong>, a {personalInfo.currentSemester}{' '}
+            Bachelor of Information Management (BIM) student at{' '}
+            <strong>{personalInfo.college}</strong> ({personalInfo.university}), Pokhara. I build
+            maintainable web applications and structured database systems — highlighted by my major
+            civic-tech build, the <strong>Community Issue Tracker</strong>.
           </p>
 
           <div className="hero-ledger-grid">

@@ -76,29 +76,29 @@ export const personalInfo = {
 
 export const aboutData = {
   paragraphs: [
-    'I am a {semesterHyphen} Bachelor of Information Management (BIM) student at Janapriya Multiple Campus, affiliated with Tribhuvan University, in Pokhara, Nepal, and was honored to be the 3rd Semester Nepal Topper in 2083. My academic journey blends technology with management, shaping how I design thoughtful, user-focused software systems.',
-    'Driven by curiosity in programming, web development, and database management, I enjoy turning ideas into dependable applications using React.js, Python, PHP, and SQL. Through hackathons and campus leadership, I love learning, collaborating, and building software that makes an everyday impact.',
+    'I am a {semesterHyphen} Bachelor of Information Management (BIM) undergraduate at Janapriya Multiple Campus, affiliated with Tribhuvan University in Pokhara, Nepal, where I ranked as the 3rd Semester Nepal Topper in 2083 BS. My degree combines core software development with organizational information systems.',
+    'I enjoy translating practical community and business requirements into maintainable applications using React.js, Python, PHP, MySQL, and SQLite. Outside the classroom, I refine my engineering and leadership skills through provincial hackathons and campus organizing committees.',
   ],
   focusAreas: [
     {
-      title: 'Web & Software Development',
+      title: 'Full-Stack Web Engineering',
       description:
-        'Creating clean interfaces in React.js and reliable backend workflows using Python and PHP.',
+        'Structuring responsive React.js user interfaces backed by Python and PHP server-side logic.',
     },
     {
-      title: 'Database Management',
+      title: 'Relational Database Architecture',
       description:
-        'Designing structured relational schemas and managing data cleanly with MySQL and SQLite.',
+        'Designing normalized schemas, constraints, and efficient queries in MySQL and SQLite.',
     },
     {
-      title: 'Information Systems',
+      title: 'Information Systems & Civic Tech',
       description:
-        'Connecting real-world workflows with practical digital tools for smoother tracking and reporting.',
+        'Digitizing multi-role reporting and resolution workflows to improve accountability and transparency.',
     },
     {
-      title: 'Teamwork & Leadership',
+      title: 'Leadership & Hackathon Execution',
       description:
-        'Growing through provincial hackathons, organizing campus events, and continuous technical learning.',
+        'Collaborating under tight deadlines at regional hackathons and coordinating campus-wide tech events.',
     },
   ],
 };
@@ -139,10 +139,10 @@ export const academicData = {
       location: 'Pokhara, Nepal',
       status: '3rd Sem Nepal Topper (2083)',
       description:
-        'Building strong foundations in programming, web technology, database management systems, object-oriented design, and information systems.',
+        'Undergraduate coursework focused on structured programming, object-oriented design, web technologies, relational database management systems, and enterprise information systems.',
       highlights: [
         '3rd Semester Nepal Topper — 2083 BS (Tribhuvan University)',
-        'Developed Community Issue Tracker as a major academic project',
+        'Architected and built Community Issue Tracker as a flagship academic system',
       ],
     },
     {
@@ -154,8 +154,8 @@ export const academicData = {
       location: 'Pokhara, Nepal',
       status: '2nd Runner-Up',
       description:
-        'Collaborated under pressure in the Gandaki Provincial Hackathon to build and pitch a practical tech solution representing Team SolveX.',
-      highlights: ['Gandaki Province 2nd Runner-Up (2026)'],
+        'Collaborated within Team SolveX during the Gandaki Provincial Hackathon to design, build, and pitch a practical software prototype under competition constraints.',
+      highlights: ['Awarded Gandaki Province 2nd Runner-Up (2026)'],
     },
     {
       id: 'hult-timeline',
@@ -166,7 +166,7 @@ export const academicData = {
       location: 'Pokhara, Nepal',
       status: 'Organizing Committee',
       description:
-        'Contributed as an Event Team Member on the 2024–2025 Hult Prize OnCampus Organizing Committee, supporting coordination and campus outreach.',
+        'Served on the 2024–2025 Hult Prize OnCampus Organizing Committee, managing event logistics, team coordination, and student outreach initiatives.',
       highlights: ['2024–2025 OnCampus Program Event Team Member'],
     },
     {
@@ -178,7 +178,7 @@ export const academicData = {
       location: 'Pokhara, Nepal',
       status: 'GPA: 3.40',
       description:
-        'Completed higher secondary education in the Science stream, strengthening analytical thinking and problem-solving before entering BIM.',
+        'Completed Higher Secondary Education in the Science stream, strengthening analytical reasoning and quantitative foundations prior to BIM.',
       highlights: ['Grade 12 Board GPA: 3.40 (Science Stream)'],
     },
     {
@@ -190,7 +190,7 @@ export const academicData = {
       location: 'Pokhara, Nepal',
       status: 'GPA: 3.65',
       description:
-        'Completed secondary schooling at Himanchal Boarding School with strong academic consistency.',
+        'Completed secondary schooling at Himanchal Boarding School with consistent academic performance across core subjects.',
       highlights: ['SEE GPA: 3.65 (2078 BS)'],
     },
   ],
@@ -319,11 +319,11 @@ export const sampleProjects = [
 export const featuredProject = {
   badge: 'Major Academic Project',
   title: 'Community Issue Tracker',
-  subtitle: 'Community Issue Reporting System',
+  subtitle: 'Community Issue Reporting & Civic Operations System',
   overview:
-    'A centralized web platform that enables citizens to report local civic issues and helps authorities track, assign, and resolve them efficiently.',
+    'A role-based civic issue reporting and workflow tracking platform enabling residents to submit local problems with photographic evidence while equipping administrators, supervisors, and field staff to assign, monitor, and resolve complaints transparently.',
   problemStatement:
-    'Communities frequently face garbage accumulation, damaged roads, drainage blockages, water supply disruptions, and broken public infrastructure. Without a unified digital system, reporting and monitoring these issues becomes slow and fragmented.',
+    'Municipalities and local wards frequently encounter sanitation delays, damaged roads, drainage blockages, water supply disruptions, and public infrastructure issues. Without a centralized multi-role system, complaints remain fragmented and resolution status lacks visibility.',
   githubUrl: 'https://github.com/Raksha123isavailable',
   techStack: [
     { layer: 'Frontend', name: 'React.js', iconKey: 'react' },
@@ -387,32 +387,32 @@ export const featuredProject = {
 export const achievementsSummary = [
   {
     id: 'nepal-topper',
-    category: 'Academic Honor',
+    category: 'Academic Distinction',
     title: '3rd Semester Nepal Topper',
-    issuer: 'BIM Program • Janapriya Multiple Campus',
+    issuer: 'BIM Program • Janapriya Multiple Campus (TU)',
     date: '2083 BS',
     description:
-      'Secured the top national rank in the BIM 3rd Semester examination.',
+      'Achieved the highest national examination rank across the BIM 3rd Semester cohort under Tribhuvan University.',
     highlight: true,
   },
   {
     id: 'codefest-2026',
-    category: 'Hackathon',
+    category: 'Provincial Hackathon',
     title: 'Gandaki Province 2nd Runner-Up',
     issuer: 'Codefest 2026 • Team SolveX (Code for Change Pokhara)',
     date: '23–25 July, 2026',
     description:
-      'Placed 2nd Runner-Up in the Gandaki Provincial Hackathon representing Team SolveX.',
+      'Secured 2nd Runner-Up honors in the Gandaki Provincial Hackathon representing Team SolveX through collaborative rapid prototyping.',
     highlight: true,
   },
   {
     id: 'hult-prize',
-    category: 'Leadership & Organizing',
+    category: 'Campus Leadership',
     title: 'Hult Prize Organizing Committee',
     issuer: 'Event Team Member • Janapriya Multiple Campus',
     date: 'February 19, 2025',
     description:
-      'Served as an Event Team Member for the 2024–2025 Hult Prize OnCampus Program.',
+      'Executed event coordination and student outreach as an Event Team Member for the 2024–2025 Hult Prize OnCampus Program.',
     highlight: false,
   },
 ];
