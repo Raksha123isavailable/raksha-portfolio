@@ -14,14 +14,15 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 68% 52% at 15% 12%, rgba(219, 234, 254, 0.72), transparent 60%),
-    radial-gradient(ellipse 58% 46% at 88% 85%, rgba(254, 243, 199, 0.56), transparent 58%);
+    linear-gradient(180deg, rgba(224, 231, 255, 0.42) 0%, rgba(248, 250, 252, 0) 45%),
+    radial-gradient(ellipse 65% 48% at 15% 12%, rgba(191, 219, 254, 0.48), transparent 60%),
+    radial-gradient(ellipse 58% 45% at 88% 85%, rgba(224, 242, 254, 0.45), transparent 58%);
 }
 
 [data-theme='dark'] .intro-splash-backdrop {
   background:
-    radial-gradient(ellipse 65% 48% at 15% 12%, rgba(30, 58, 138, 0.28), transparent 60%),
-    radial-gradient(ellipse 55% 45% at 88% 85%, rgba(180, 83, 9, 0.12), transparent 58%);
+    radial-gradient(ellipse 65% 48% at 15% 12%, rgba(30, 64, 175, 0.28), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 88% 85%, rgba(2, 132, 199, 0.16), transparent 58%);
 }
 
 .intro-splash-inner {
@@ -84,7 +85,7 @@
   height: 3px;
   border-radius: 999px;
   transform-origin: center;
-  background: linear-gradient(90deg, #1d4ed8, #b45309);
+  background: linear-gradient(90deg, #1e40af, #0284c7);
   margin-bottom: 14px;
 }
 
