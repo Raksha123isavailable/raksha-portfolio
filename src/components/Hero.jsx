@@ -40,7 +40,7 @@ export function Hero({
     {
       id: 'hackathon',
       label: 'Hackathon & Organizing',
-      value: 'Codefest 2026 (2nd Runner-Up)',
+      value: '2nd Runner-Up • Codefest 2026',
       sub: 'Team SolveX • Hult Prize Event Team',
       icon: Award,
       targetId: 'achievements',
@@ -75,9 +75,8 @@ export function Hero({
               <strong className="portrait-name-tag">{personalInfo.fullName}</strong>
               <span className="portrait-role-tag">BIM {personalInfo.currentSemester} • Pokhara, Nepal</span>
               <span className="portrait-honor-tag">3rd Semester Nepal Topper • 2083 BS</span>
-              <p>
-                {personalInfo.college} • {personalInfo.university}
-              </p>
+              <p>{personalInfo.college}</p>
+              <span className="portrait-univ-tag">{personalInfo.university}</span>
             </figcaption>
           </figure>
         </div>

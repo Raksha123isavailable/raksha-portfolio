@@ -1,13 +1,13 @@
 :root {
-  /* Crisp Senior Developer Daylight Palette — Cool Slate, Pure White & Engineering Cobalt */
-  --bg-primary: #f8fafc;
-  --bg-secondary: #f1f5f9;
+  /* Practical Developer Daylight Palette — Cool Slate Gray Canvas & Crisp White Cards */
+  --bg-primary: #f1f5f9;
+  --bg-secondary: #ffffff;
   --bg-card: #ffffff;
   --bg-card-hover: #ffffff;
   --bg-card-solid: #ffffff;
   --bg-surface-nested: #f8fafc;
   --bg-surface-muted: #e2e8f0;
-  --bg-glass: rgba(248, 250, 252, 0.9);
+  --bg-glass: rgba(255, 255, 255, 0.94);
 
   /* Sharp Technical Ink */
   --text-primary: #0f172a;
@@ -30,8 +30,8 @@
   --gradient-subtle: #eff6ff;
 
   /* Crisp Architectural Borders & Elevation */
-  --border-subtle: #e2e8f0;
-  --border-accent: #bfdbfe;
+  --border-subtle: #dbe3ee;
+  --border-accent: #93c5fd;
   --border-purple: #cbd5e1;
 
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);

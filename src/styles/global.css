@@ -53,7 +53,7 @@
   }
 }
 
-/* Tactile Architectural Daylight Studio Canvas (Rich, Static, Human-Crafted) */
+/* Practical Solid Developer Canvas */
 .app-shell {
   position: relative;
   min-height: 100vh;
@@ -63,39 +63,6 @@
   background-color: var(--bg-primary);
 }
 
-.studio-backdrop {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background:
-    linear-gradient(180deg, rgba(224, 231, 255, 0.42) 0%, rgba(248, 250, 252, 0) 38%),
-    radial-gradient(ellipse 65% 48% at 14% 0%, rgba(191, 219, 254, 0.45), transparent 62%),
-    radial-gradient(ellipse 60% 45% at 88% 4%, rgba(224, 242, 254, 0.45), transparent 58%);
-}
-
-[data-theme='dark'] .studio-backdrop {
-  background:
-    linear-gradient(180deg, rgba(30, 58, 138, 0.22) 0%, rgba(11, 17, 32, 0) 42%),
-    radial-gradient(ellipse 65% 48% at 14% 0%, rgba(30, 64, 175, 0.28), transparent 62%),
-    radial-gradient(ellipse 55% 42% at 88% 4%, rgba(2, 132, 199, 0.16), transparent 58%);
-}
-
-.studio-drafting-dots {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-image: radial-gradient(rgba(100, 116, 139, 0.14) 1px, transparent 1px);
-  background-size: 24px 24px;
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.28) 55%, rgba(0, 0, 0, 0.08) 100%);
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.28) 55%, rgba(0, 0, 0, 0.08) 100%);
-}
-
-[data-theme='dark'] .studio-drafting-dots {
-  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
-}
-
 main,
 header,
 footer {
@@ -103,9 +70,9 @@ footer {
   z-index: 1;
 }
 
-/* Editorial Vertical Downward Scroll Sections */
+/* Balanced Vertical Sections */
 .section {
-  padding: 78px 0;
+  padding: 68px 0;
   position: relative;
 }
 
@@ -113,10 +80,6 @@ footer {
   background-color: var(--bg-secondary);
   border-top: 1px solid var(--border-subtle);
   border-bottom: 1px solid var(--border-subtle);
-}
-
-[data-theme='dark'] .section-alt {
-  background-color: var(--bg-secondary);
 }
 
 :focus-visible {
@@ -156,29 +119,28 @@ footer {
 
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
   color: var(--text-primary);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .section-subtitle {
-  font-size: 1.02rem;
+  font-size: 0.96rem;
   font-weight: 400;
   color: var(--text-muted);
   line-height: 1.62;
-  max-width: 62ch;
+  max-width: 64ch;
 }
 
-/* Editorial Accent Emphasis — Italic Instrument Serif */
+/* Cohesive Engineering Accent Emphasis */
 .gradient-text {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 700;
   color: var(--accent-primary);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
 }
 
 /* Clean Architectural Card */

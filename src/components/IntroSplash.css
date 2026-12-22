@@ -10,19 +10,7 @@
 }
 
 .intro-splash-backdrop {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(224, 231, 255, 0.42) 0%, rgba(248, 250, 252, 0) 45%),
-    radial-gradient(ellipse 65% 48% at 15% 12%, rgba(191, 219, 254, 0.48), transparent 60%),
-    radial-gradient(ellipse 58% 45% at 88% 85%, rgba(224, 242, 254, 0.45), transparent 58%);
-}
-
-[data-theme='dark'] .intro-splash-backdrop {
-  background:
-    radial-gradient(ellipse 65% 48% at 15% 12%, rgba(30, 64, 175, 0.28), transparent 60%),
-    radial-gradient(ellipse 55% 45% at 88% 85%, rgba(2, 132, 199, 0.16), transparent 58%);
+  display: none;
 }
 
 .intro-splash-inner {
@@ -50,12 +38,12 @@
   flex-wrap: wrap;
   justify-content: center;
   align-items: baseline;
-  gap: 0.28em;
-  font-size: clamp(2.75rem, 7vw, 5rem);
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+  gap: 0.26em;
+  font-size: clamp(2.15rem, 4.8vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
   color: var(--text-primary);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .intro-word-mask {
@@ -73,11 +61,9 @@
 
 .intro-word-last {
   display: inline-block;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 700;
   color: var(--accent-primary);
-  padding-right: 0.04em;
 }
 
 .intro-accent-rule {
