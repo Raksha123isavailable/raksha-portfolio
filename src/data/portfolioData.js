@@ -68,8 +68,8 @@ export const personalInfo = {
   linkedin: '', // Add your exact LinkedIn profile URL (https://www.linkedin.com/in/...) when ready
   profileImage: profilePhotoImg,
   cvUrl: '', // Add '/assets/cv.pdf' once your CV PDF is placed in public/assets/
-  heroHeadline: 'Turning Ideas Into',
-  heroHighlight: 'Digital Experiences.',
+  heroHeadline: 'Building practical web',
+  heroHighlight: '& database systems.',
   heroSummary:
     'I am Raksha Chhetri — a {semesterHyphen} BIM student at Janapriya Multiple Campus (Tribhuvan University), Pokhara, and 3rd Semester Nepal Topper (2083). Passionate about full-stack web development, databases, and building practical digital solutions.',
 };

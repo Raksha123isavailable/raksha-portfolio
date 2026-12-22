@@ -5,24 +5,6 @@ import { skillCategories as defaultSkillCategories } from '../data/portfolioData
 import { TechIcon } from './TechIcon';
 import './Skills.css';
 
-const marqueeStack = [
-  { name: 'React.js', iconKey: 'react' },
-  { name: 'Python', iconKey: 'python' },
-  { name: 'Django / Flask', iconKey: 'django' },
-  { name: 'JavaScript', iconKey: 'javascript' },
-  { name: 'Java', iconKey: 'java' },
-  { name: 'PHP', iconKey: 'php' },
-  { name: 'C', iconKey: 'c' },
-  { name: 'HTML', iconKey: 'html' },
-  { name: 'CSS', iconKey: 'css' },
-  { name: 'MySQL', iconKey: 'mysql' },
-  { name: 'SQLite', iconKey: 'sqlite' },
-  { name: 'Git', iconKey: 'git' },
-  { name: 'GitHub', iconKey: 'github' },
-  { name: 'VS Code', iconKey: 'vscode' },
-  { name: 'XAMPP', iconKey: 'xampp' },
-];
-
 const skillContexts = {
   C: 'Used in BIM foundational programming coursework for structured logic, pointers, and algorithms.',
   Java: 'Applied in object-oriented programming concepts, classes, inheritance, and structured problem-solving.',
@@ -68,25 +50,13 @@ export function Skills({ skillCategories = defaultSkillCategories }) {
             <span>03 / Technical Stack</span>
           </span>
           <h2 className="section-title">
-            Interactive 3D <span className="gradient-text">Skills Showcase</span>
+            Technical <span className="gradient-text">Skills &amp; Stack</span>
           </h2>
           <p className="section-subtitle">
-            Click any skill card below to inspect where I apply it across my BIM coursework and
-            practical software builds.
+            Select any technology card below to see how I apply it across BIM coursework and
+            software projects.
           </p>
         </motion.div>
-
-        {/* Continuous Animated Tech Stack Marquee */}
-        <div className="marquee-shell" aria-hidden="true">
-          <div className="marquee-track">
-            {[...marqueeStack, ...marqueeStack].map((item, idx) => (
-              <div key={`${item.name}-${idx}`} className="marquee-pill">
-                <TechIcon iconKey={item.iconKey} size={18} />
-                <span>{item.name}</span>
-              </div>
-            ))}
-          </div>
-        </div>
 
         {/* Category Filter Tabs */}
         <div className="skills-filter-bar" role="tablist" aria-label="Skill categories">

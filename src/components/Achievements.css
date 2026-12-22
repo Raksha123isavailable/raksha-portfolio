@@ -326,7 +326,7 @@
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  background: #0f172a;
+  background: var(--bg-surface-muted);
 }
 
 .cert-modal-body img {

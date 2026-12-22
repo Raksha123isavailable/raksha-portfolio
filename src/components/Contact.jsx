@@ -94,7 +94,7 @@ export function Contact({
             <span>07 / Contact</span>
           </span>
           <h2 className="section-title">
-            Let&apos;s Create Something <span className="gradient-text">Extraordinary.</span>
+            Get in <span className="gradient-text">Touch.</span>
           </h2>
           <p className="section-subtitle">
             Open to software development internships, hackathons, and collaborative tech projects.

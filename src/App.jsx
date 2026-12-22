@@ -28,7 +28,7 @@ export function App() {
   const [toast, setToast] = useState(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [customizerOpen, setCustomizerOpen] = useState(false);
-  const [theme, setTheme] = useState('dark');
+  const [theme, setTheme] = useState('light');
   const [overrides, setOverrides] = useState(() => loadStoredOverrides());
   const [previewDate, setPreviewDate] = useState(() => new Date());
 

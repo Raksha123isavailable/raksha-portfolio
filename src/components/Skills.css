@@ -51,9 +51,9 @@
 }
 
 .skill-spotlight-banner {
-  padding: 12px 18px;
-  margin-bottom: 16px;
-  border-color: rgba(99, 102, 241, 0.25);
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  border-color: var(--border-subtle);
   background: var(--bg-card);
   display: flex;
   flex-wrap: wrap;
@@ -116,10 +116,10 @@
 }
 
 .filter-tab.active {
-  color: #ffffff;
-  background: var(--gradient-brand);
+  color: var(--bg-primary);
+  background: var(--text-primary);
   border-color: transparent;
-  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+  box-shadow: var(--shadow-sm);
 }
 
 .skills-categories-grid {

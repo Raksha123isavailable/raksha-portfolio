@@ -16,25 +16,12 @@
 
   body {
     font-family: var(--font-sans);
-    background:
-      radial-gradient(circle at 82% 14%, rgba(244, 63, 94, 0.14), transparent 42%),
-      radial-gradient(circle at 14% 84%, rgba(56, 189, 248, 0.14), transparent 44%),
-      radial-gradient(circle at 50% 45%, rgba(139, 92, 246, 0.12), transparent 55%),
-      linear-gradient(155deg, #090d24 0%, #101536 52%, #191038 100%);
-    background-attachment: fixed;
+    background-color: var(--bg-primary);
     color: var(--text-primary);
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
-  }
-
-  [data-theme='light'] body {
-    background:
-      radial-gradient(circle at 82% 14%, rgba(225, 29, 72, 0.08), transparent 42%),
-      radial-gradient(circle at 14% 84%, rgba(2, 132, 199, 0.1), transparent 44%),
-      linear-gradient(155deg, #f8f6ff 0%, #f1edff 52%, #eef4ff 100%);
-    background-attachment: fixed;
   }
 
   h1,
@@ -66,43 +53,13 @@
   }
 }
 
-/* Static, Clean Background Shell (Zero Background Animation) */
 .app-shell {
   position: relative;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   overflow-x: clip;
-}
-
-.bg-static-atmosphere {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-image:
-    radial-gradient(circle at 88% 12%, rgba(244, 63, 94, 0.11), transparent 36%),
-    radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.1), transparent 38%),
-    radial-gradient(circle at 50% 92%, rgba(168, 85, 247, 0.1), transparent 42%);
-}
-
-[data-theme='light'] .bg-static-atmosphere {
-  background-image:
-    radial-gradient(circle at 88% 12%, rgba(225, 29, 72, 0.06), transparent 36%),
-    radial-gradient(circle at 12% 18%, rgba(2, 132, 199, 0.07), transparent 38%),
-    radial-gradient(circle at 50% 92%, rgba(124, 58, 237, 0.06), transparent 42%);
-}
-
-.bg-static-grid {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-image:
-    linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse at center, black 40%, transparent 90%);
+  background-color: var(--bg-primary);
 }
 
 main,
@@ -112,24 +69,20 @@ footer {
   z-index: 1;
 }
 
-/* Vertical Downward Scroll Sections */
+/* Editorial Vertical Downward Scroll Sections */
 .section {
-  padding: 72px 0;
+  padding: 80px 0;
   position: relative;
 }
 
 .section-alt {
-  background: rgba(15, 23, 52, 0.34);
-  border-top: 1px solid rgba(148, 163, 184, 0.08);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
-}
-
-[data-theme='light'] .section-alt {
-  background: rgba(255, 255, 255, 0.48);
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-cyan);
+  outline: 2px solid var(--accent-primary);
   outline-offset: 3px;
 }
 
@@ -140,10 +93,10 @@ footer {
   padding: 0 24px;
 }
 
-/* Section Headers — Crisp Typography Standing Out Over Background */
+/* Editorial Section Headers — Clean Typographic Hierarchy */
 .section-header {
-  max-width: 760px;
-  margin-bottom: 18px;
+  max-width: 720px;
+  margin-bottom: 34px;
 }
 
 .section-kicker {
@@ -151,73 +104,72 @@ footer {
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 0.74rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent-rose);
-  padding: 5px 13px;
-  border-radius: 999px;
-  background: var(--gradient-subtle);
-  border: 1px solid var(--border-accent);
+  color: var(--text-dim);
   margin-bottom: 10px;
+}
+
+.section-kicker svg {
+  color: var(--accent-primary);
 }
 
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3vw, 2.4rem);
-  font-weight: 800;
+  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  font-weight: 700;
   line-height: 1.15;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   color: var(--text-primary);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .section-subtitle {
-  font-size: 0.98rem;
-  font-weight: 500;
+  font-size: 1.02rem;
+  font-weight: 400;
   color: var(--text-muted);
-  line-height: 1.6;
+  line-height: 1.62;
+  max-width: 62ch;
 }
 
+/* Editorial Accent Emphasis — Italic Instrument Serif instead of AI Neon Gradients */
 .gradient-text {
-  background: var(--gradient-brand);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-primary);
+  letter-spacing: -0.01em;
 }
 
-/* High-Clarity Card */
+/* Clean Architectural Card */
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
   box-shadow: var(--shadow-sm);
   transition:
     transform var(--transition-base),
     border-color var(--transition-base),
-    background-color var(--transition-base),
     box-shadow var(--transition-base);
 }
 
 .card-interactive:hover {
-  transform: translateY(-4px);
+  transform: translateY(-2px);
   border-color: var(--border-accent);
-  background: var(--bg-card-hover);
-  box-shadow: var(--shadow-md), var(--shadow-glow);
+  box-shadow: var(--shadow-md);
 }
 
-/* Buttons */
+/* Restrained Solid Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  padding: 12px 22px;
+  gap: 8px;
+  padding: 11px 20px;
   border-radius: var(--radius-md);
-  font-size: 0.94rem;
+  font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
   border: 1px solid transparent;
@@ -231,44 +183,43 @@ footer {
 }
 
 .btn:active {
-  transform: translateY(0) scale(0.98);
+  transform: translateY(0) scale(0.985);
 }
 
 .btn-primary {
-  background: var(--gradient-brand-soft);
-  color: #ffffff;
-  font-weight: 700;
-  box-shadow: 0 10px 24px rgba(244, 63, 94, 0.25);
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 30px rgba(244, 63, 94, 0.34), 0 8px 20px rgba(139, 92, 246, 0.26);
+  transform: translateY(-1px);
+  opacity: 0.92;
+  box-shadow: var(--shadow-md);
 }
 
 .btn-secondary {
-  background: var(--bg-card-solid);
+  background: var(--bg-card);
   color: var(--text-primary);
   border-color: var(--border-subtle);
   box-shadow: var(--shadow-sm);
 }
 
 .btn-secondary:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent-cyan);
-  color: var(--accent-cyan);
+  transform: translateY(-1px);
+  border-color: var(--text-primary);
 }
 
 .btn-ghost {
-  background: var(--bg-card);
+  background: transparent;
   color: var(--text-secondary);
   border-color: var(--border-subtle);
 }
 
 .btn-ghost:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent-purple);
-  color: var(--accent-purple);
+  border-color: var(--text-primary);
+  color: var(--text-primary);
 }
 
 .placeholder-tag {
@@ -279,10 +230,10 @@ footer {
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--accent-amber);
-  background: rgba(245, 158, 11, 0.14);
-  border: 1px dashed rgba(251, 191, 36, 0.48);
+  background: var(--bg-surface-nested);
+  border: 1px dashed var(--border-accent);
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: 6px;
 }
 
 .tech-pill {
@@ -290,13 +241,31 @@ footer {
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 500;
   color: var(--text-secondary);
-  background: var(--bg-surface-muted);
+  background: var(--bg-surface-nested);
   border: 1px solid var(--border-subtle);
-  padding: 5px 12px;
-  border-radius: 999px;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+/* Subtle Architectural Card Wrapper (Zero gimmicky white glare) */
+.tilt-3d-card {
+  position: relative;
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.tilt-3d-card.is-tilting {
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-md);
+}
+
+.tilt-3d-glare {
+  display: none;
 }
 
 /* Toast Notification */
@@ -304,7 +273,7 @@ footer {
   position: fixed;
   bottom: 24px;
   right: 24px;
-  max-width: 420px;
+  max-width: 400px;
   z-index: 1000;
   display: flex;
   align-items: flex-start;
@@ -314,11 +283,10 @@ footer {
   background: var(--bg-card-solid);
   border: 1px solid var(--border-accent);
   box-shadow: var(--shadow-md);
-  backdrop-filter: blur(16px);
 }
 
 .toast-icon {
-  color: var(--accent-cyan);
+  color: var(--accent-primary);
   flex-shrink: 0;
   margin-top: 2px;
 }
@@ -354,7 +322,7 @@ footer {
   }
 
   .section {
-    padding: 52px 0;
+    padding: 56px 0;
   }
 
   .toast-banner {

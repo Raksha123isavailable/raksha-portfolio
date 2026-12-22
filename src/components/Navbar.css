@@ -43,18 +43,18 @@
 }
 
 .brand-badge {
-  width: 39px;
-  height: 39px;
-  border-radius: 12px;
+  width: 37px;
+  height: 37px;
+  border-radius: 10px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--gradient-brand);
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 0.9rem;
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.86rem;
   letter-spacing: 0.04em;
-  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.26);
   flex-shrink: 0;
 }
 
@@ -98,13 +98,13 @@
 
 .nav-link:hover {
   color: var(--text-primary);
-  background: rgba(56, 189, 248, 0.12);
+  background: var(--bg-surface-muted);
 }
 
 .nav-link.active {
-  color: #ffffff;
+  color: var(--accent-primary);
   font-weight: 700;
-  background: linear-gradient(135deg, rgba(225, 29, 72, 0.85), rgba(147, 51, 234, 0.85));
+  background: var(--bg-surface-muted);
 }
 
 .navbar-actions {

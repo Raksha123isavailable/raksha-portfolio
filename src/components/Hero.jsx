@@ -1,6 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { motion } from 'framer-motion';
+import React from 'react';
 import {
   ArrowRight,
   Award,
@@ -11,16 +9,10 @@ import {
   Linkedin,
   Mail,
   MapPin,
+  Trophy,
 } from 'lucide-react';
 import { isPlaceholderValue, personalInfo as defaultPersonalInfo } from '../data/portfolioData';
-import { MagneticButton } from './MagneticButton';
 import './Hero.css';
-
-const rotatingIdentities = [
-  'BIM Student • Aspiring Software Developer • Technology Enthusiast',
-  '3rd Semester Nepal Topper (2083) — Tribhuvan University',
-  'Codefest 2026 Gandaki Province 2nd Runner-Up — Team SolveX',
-];
 
 export function Hero({
   personalInfo = defaultPersonalInfo,
@@ -28,211 +20,122 @@ export function Hero({
   onDownloadCV,
   onNavigate,
 }) {
-  const animatedInfoCards = [
+  const highlights = [
     {
       id: 'education',
-      label: 'Degree & Campus',
-      value: `BIM • ${personalInfo.currentSemester}`,
+      label: 'Program & Campus',
+      value: `${personalInfo.courseShort} • ${personalInfo.currentSemester}`,
       sub: `${personalInfo.college}, TU`,
       icon: GraduationCap,
-      accent: 'cyan',
       targetId: 'academics',
     },
     {
       id: 'topper',
-      label: 'University Honor',
-      value: 'Nepal Topper (2083)',
-      sub: `3rd Semester • ${personalInfo.university}`,
-      icon: TrophyIcon,
-      accent: 'amber',
+      label: 'National Distinction',
+      value: '3rd Sem Nepal Topper',
+      sub: `2083 BS • ${personalInfo.university}`,
+      icon: Trophy,
       targetId: 'academics',
     },
     {
       id: 'hackathon',
-      label: 'Hackathon & Hult Prize',
-      value: '2nd Runner-Up 2026',
-      sub: 'Codefest Gandaki • Hult Organizing Team',
+      label: 'Hackathon & Organizing',
+      value: 'Codefest 2026 (2nd Runner-Up)',
+      sub: 'Team SolveX • Hult Prize Event Team',
       icon: Award,
-      accent: 'rose',
       targetId: 'achievements',
     },
     {
       id: 'location',
-      label: 'Base & Focus',
+      label: 'Location & Stack',
       value: personalInfo.location,
-      sub: 'React, Python, PHP, Java & SQLite',
+      sub: 'React, Python, PHP, Java & SQL',
       icon: MapPin,
-      accent: 'purple',
       targetId: 'skills',
     },
   ];
 
-  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0, hovered: false });
-  const [roleIndex, setRoleIndex] = useState(0);
-  const heroRef = useRef(null);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % rotatingIdentities.length);
-    }, 3600);
-    return () => clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || !heroRef.current) return undefined;
-
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-
-      tl.fromTo(
-        '.gsap-line-inner',
-        { yPercent: 110, opacity: 0 },
-        { yPercent: 0, opacity: 1, duration: 0.85, stagger: 0.1, clearProps: 'transform,opacity' }
-      ).fromTo(
-        '.gsap-hero-stagger',
-        { y: 18, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.65, stagger: 0.06, clearProps: 'transform,opacity' },
-        '-=0.45'
-      );
-    }, heroRef);
-
-    return () => ctx.revert();
-  }, []);
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({
-      rotateX: Number((-y * 8).toFixed(2)),
-      rotateY: Number((x * 10).toFixed(2)),
-      hovered: true,
-    });
-  };
-
-  const handleMouseLeave = () => {
-    setTilt({ rotateX: 0, rotateY: 0, hovered: false });
-  };
-
   return (
-    <section ref={heroRef} id="home" className="hero-section">
+    <section id="home" className="hero-section">
       <div className="container hero-grid">
-        {/* Profile Photo First */}
-        <div
-          className="hero-visual gsap-hero-stagger"
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-        >
-          <div
-            className={`hero-popout-stage ${tilt.hovered ? 'is-hovered' : ''}`}
-            style={{
-              transform: `perspective(1100px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
-            }}
-          >
-            <div className="hero-photo-frame card">
-              <div className="hero-photo-stage-box">
-                <div className="hero-photo-backdrop-slot" aria-hidden="true" />
-
-                <div className="hero-photo-popout-wrapper">
-                  <div className="hero-photo-crop">
-                    <img
-                      src={personalInfo.profileImage}
-                      alt={`${personalInfo.fullName} portrait`}
-                      className="hero-photo-img"
-                    />
-                  </div>
-                  <div className="photo-shine-sweep" aria-hidden="true" />
-                </div>
-              </div>
-
-              <div className="hero-portrait-caption">
-                <strong className="portrait-name-tag">{personalInfo.fullName}</strong>
-                <span className="portrait-honor-tag">3rd Sem Nepal Topper • 2083</span>
-                <p>
-                  {personalInfo.college} • {personalInfo.university}
-                </p>
-              </div>
+        {/* Profile Portrait First */}
+        <div className="hero-visual">
+          <figure className="hero-photo-frame card">
+            <div className="hero-photo-crop">
+              <img
+                src={personalInfo.profileImage}
+                alt={`${personalInfo.fullName} portrait`}
+                className="hero-photo-img"
+              />
             </div>
-          </div>
+
+            <figcaption className="hero-portrait-caption">
+              <strong className="portrait-name-tag">{personalInfo.fullName}</strong>
+              <span className="portrait-honor-tag">3rd Semester Nepal Topper • 2083 BS</span>
+              <p>
+                {personalInfo.college} • {personalInfo.university}
+              </p>
+            </figcaption>
+          </figure>
         </div>
 
-        {/* Hero Introduction & Animated Info Cards */}
+        {/* Clean Human Editorial Intro */}
         <div className="hero-content">
-          <div className="hero-top-badges gsap-hero-stagger">
+          <div className="hero-eyebrow-row">
             <span className="hero-status-live">
-              <span className="pulse-dot" aria-hidden="true" />
+              <span className="status-dot" aria-hidden="true" />
               <span>{personalInfo.availabilityBadge || 'Pokhara, Nepal • Open to Internships'}</span>
             </span>
           </div>
 
-          <p className="hero-greeting gsap-hero-stagger">
-            {personalInfo.fullName} — {personalInfo.courseShort} ({personalInfo.currentSemester}) •{' '}
-            {personalInfo.university}
+          <p className="hero-greeting">
+            {personalInfo.courseShort} ({personalInfo.currentSemester}) • {personalInfo.university}
           </p>
 
-          <h1 className="hero-title" aria-label="Turning Ideas Into Digital Experiences.">
-            <span className="hero-line-mask">
-              <span className="gsap-line-inner block">{personalInfo.heroHeadline}</span>
-            </span>
-            <span className="hero-line-mask">
-              <span className="gsap-line-inner block gradient-text">
-                {personalInfo.heroHighlight}
-              </span>
-            </span>
+          <h1 className="hero-title">
+            {personalInfo.heroHeadline}{' '}
+            <span className="hero-title-serif">{personalInfo.heroHighlight}</span>
           </h1>
 
-          <p key={roleIndex} className="hero-role-line gsap-hero-stagger">
-            {rotatingIdentities[roleIndex]}
+          <p className="hero-description">
+            I am <strong>{personalInfo.fullName}</strong>, a {personalInfo.currentSemester} BIM
+            student at <strong>{personalInfo.college}</strong> in Pokhara. I enjoy building clear,
+            dependable web applications and relational databases — including my major academic
+            project, the <strong>Community Issue Tracker</strong>.
           </p>
 
-          <p className="hero-description gsap-hero-stagger">
-            Ambitious BIM student at <strong>{personalInfo.college}</strong> building practical web
-            applications, relational databases, and citizen-focused software like the{' '}
-            <strong>Community Issue Tracker</strong>.
-          </p>
-
-          <div className="hero-info-cards gsap-hero-stagger">
-            {animatedInfoCards.map((card, index) => {
-              const Icon = card.icon;
+          <div className="hero-ledger-grid">
+            {highlights.map((item) => {
+              const Icon = item.icon;
               return (
-                <motion.a
-                  key={card.id}
-                  href={`#${card.targetId}`}
-                  className={`hero-info-card accent-${card.accent}`}
+                <a
+                  key={item.id}
+                  href={`#${item.targetId}`}
+                  className="hero-ledger-item"
                   onClick={(e) => {
                     if (onNavigate) {
                       e.preventDefault();
-                      onNavigate(card.targetId);
+                      onNavigate(item.targetId);
                     }
                   }}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    delay: 0.1 + index * 0.07,
-                    duration: 0.45,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  whileHover={{ y: -4, scale: 1.015 }}
-                  whileTap={{ scale: 0.985 }}
                 >
-                  <span className="hero-info-icon" aria-hidden="true">
-                    <Icon size={17} />
+                  <span className="hero-ledger-icon" aria-hidden="true">
+                    <Icon size={16} />
                   </span>
-                  <span className="hero-info-text">
-                    <span className="hero-info-label">{card.label}</span>
-                    <strong className="hero-info-value">{card.value}</strong>
-                    <span className="hero-info-sub">{card.sub}</span>
+                  <span className="hero-ledger-text">
+                    <span className="hero-ledger-label">{item.label}</span>
+                    <strong className="hero-ledger-value">{item.value}</strong>
+                    <span className="hero-ledger-sub">{item.sub}</span>
                   </span>
-                </motion.a>
+                </a>
               );
             })}
           </div>
 
-          <div className="hero-actions gsap-hero-stagger">
-            <MagneticButton
+          <div className="hero-actions">
+            <a
               href="#featured-project"
-              className="btn btn-primary btn-hero-lg"
+              className="btn btn-primary"
               onClick={(e) => {
                 if (onNavigate) {
                   e.preventDefault();
@@ -240,12 +143,12 @@ export function Hero({
                 }
               }}
             >
-              <span>Explore My Work</span>
-              <ArrowRight size={18} />
-            </MagneticButton>
-            <MagneticButton
+              <span>View Featured Project</span>
+              <ArrowRight size={17} />
+            </a>
+            <a
               href="#contact"
-              className="btn btn-secondary btn-hero-lg"
+              className="btn btn-secondary"
               onClick={(e) => {
                 if (onNavigate) {
                   e.preventDefault();
@@ -253,12 +156,12 @@ export function Hero({
                 }
               }}
             >
-              <Mail size={18} />
-              <span>Let&apos;s Connect</span>
-            </MagneticButton>
+              <Mail size={17} />
+              <span>Get in Touch</span>
+            </a>
           </div>
 
-          <div className="hero-inline-links gsap-hero-stagger">
+          <div className="hero-inline-links">
             <button
               type="button"
               className="hero-text-link"
@@ -268,7 +171,7 @@ export function Hero({
               <span>{personalInfo.githubUsername}</span>
             </button>
             <span className="link-sep" aria-hidden="true">
-              /
+              •
             </span>
             <button
               type="button"
@@ -279,7 +182,7 @@ export function Hero({
               <span>{personalInfo.linkedinName}</span>
             </button>
             <span className="link-sep" aria-hidden="true">
-              /
+              •
             </span>
             <button
               type="button"
@@ -297,11 +200,11 @@ export function Hero({
               <span>{personalInfo.email}</span>
             </button>
             <span className="link-sep" aria-hidden="true">
-              /
+              •
             </span>
             <button type="button" className="hero-text-link" onClick={onDownloadCV}>
               <FileDown size={15} />
-              <span>Resume</span>
+              <span>CV</span>
             </button>
           </div>
         </div>
@@ -318,13 +221,9 @@ export function Hero({
           }
         }}
       >
-        <span>Scroll down to explore</span>
-        <ChevronDown size={16} className="scroll-down-chevron" />
+        <span>Scroll down</span>
+        <ChevronDown size={15} />
       </a>
     </section>
   );
-}
-
-function TrophyIcon(props) {
-  return <Award {...props} />;
 }
