@@ -64,7 +64,7 @@
 }
 
 [data-theme='dark'] .app-shell {
-  background: linear-gradient(180deg, #101b33 0%, #0b1324 52%, #0e182e 100%);
+  background: var(--bg-primary);
 }
 
 main,
