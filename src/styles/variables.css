@@ -1,13 +1,13 @@
 :root {
-  /* Practical Developer Daylight Palette — Cool Slate Gray Canvas & Crisp White Cards */
-  --bg-primary: #f1f5f9;
-  --bg-secondary: #ffffff;
+  /* Practical Developer Daylight Palette — Cool Steel-Slate Canvas & Crisp White Cards */
+  --bg-primary: #dde6f0;
+  --bg-secondary: #eaf0f7;
   --bg-card: #ffffff;
   --bg-card-hover: #ffffff;
   --bg-card-solid: #ffffff;
-  --bg-surface-nested: #f8fafc;
-  --bg-surface-muted: #e2e8f0;
-  --bg-glass: rgba(255, 255, 255, 0.94);
+  --bg-surface-nested: #f4f7fb;
+  --bg-surface-muted: #cfdbe8;
+  --bg-glass: rgba(255, 255, 255, 0.92);
 
   /* Sharp Technical Ink */
   --text-primary: #0f172a;
@@ -30,9 +30,9 @@
   --gradient-subtle: #eff6ff;
 
   /* Crisp Architectural Borders & Elevation */
-  --border-subtle: #dbe3ee;
-  --border-accent: #93c5fd;
-  --border-purple: #cbd5e1;
+  --border-subtle: #c5d3e4;
+  --border-accent: #60a5fa;
+  --border-purple: #b8c7da;
 
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
   --shadow-md: 0 12px 28px -10px rgba(15, 23, 42, 0.1), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
