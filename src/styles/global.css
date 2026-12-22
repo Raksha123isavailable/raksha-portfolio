@@ -53,18 +53,18 @@
   }
 }
 
-/* Bold Solid Midnight-Navy Developer Canvas */
+/* Balanced Medium-Light Nordic Slate-Blue Canvas */
 .app-shell {
   position: relative;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   overflow-x: clip;
-  background: linear-gradient(180deg, #101b33 0%, #0b1324 52%, #0e182e 100%);
+  background: linear-gradient(180deg, #c9d7e8 0%, #becfe4 55%, #c9d7e8 100%);
 }
 
-[data-theme='light'] .app-shell {
-  background: var(--bg-primary);
+[data-theme='dark'] .app-shell {
+  background: linear-gradient(180deg, #101b33 0%, #0b1324 52%, #0e182e 100%);
 }
 
 main,

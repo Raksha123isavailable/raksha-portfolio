@@ -1,42 +1,42 @@
 :root {
-  /* Bold Executive Developer Palette (Default — Deep Royal Midnight Slate & Crisp Cards) */
-  --bg-primary: #0d1526;
-  --bg-secondary: #121d33;
-  --bg-card: #15223b;
-  --bg-card-hover: #1a2a47;
-  --bg-card-solid: #15223b;
-  --bg-surface-nested: #1c2c4a;
-  --bg-surface-muted: #24375c;
-  --bg-glass: rgba(13, 21, 38, 0.92);
+  /* Balanced Medium-Light Nordic Slate-Blue Palette — Light, Clear & Distinct from White */
+  --bg-primary: #c4d3e6;
+  --bg-secondary: #d3dfee;
+  --bg-card: #ffffff;
+  --bg-card-hover: #ffffff;
+  --bg-card-solid: #ffffff;
+  --bg-surface-nested: #f1f5fa;
+  --bg-surface-muted: #dce6f2;
+  --bg-glass: rgba(255, 255, 255, 0.94);
 
-  /* Crisp Pure Typography */
-  --text-primary: #ffffff;
-  --text-secondary: #e2e8f0;
-  --text-muted: #cbd5e1;
-  --text-dim: #94a3b8;
+  /* Crisp High-Contrast Ink */
+  --text-primary: #0f172a;
+  --text-secondary: #1e293b;
+  --text-muted: #334155;
+  --text-dim: #475569;
 
-  /* Bold Developer Accents (Royal Cobalt, Sky Blue, Warm Amber & Emerald) */
-  --accent-primary: #38bdf8;
-  --accent-cyan: #38bdf8;
-  --accent-blue: #60a5fa;
-  --accent-indigo: #3b82f6;
-  --accent-purple: #fbbf24;
-  --accent-rose: #34d399;
-  --accent-emerald: #34d399;
-  --accent-amber: #fbbf24;
+  /* Developer Cobalt, Deep Sky & Warm Ochre Accents */
+  --accent-primary: #1d4ed8;
+  --accent-cyan: #0369a1;
+  --accent-blue: #2563eb;
+  --accent-indigo: #1e40af;
+  --accent-purple: #0f766e;
+  --accent-rose: #0f766e;
+  --accent-emerald: #047857;
+  --accent-amber: #b45309;
 
-  --gradient-brand: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
-  --gradient-brand-soft: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
-  --gradient-subtle: rgba(37, 99, 235, 0.16);
+  --gradient-brand: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+  --gradient-brand-soft: linear-gradient(135deg, #0f172a 0%, #1e40af 100%);
+  --gradient-subtle: #eaf1fb;
 
-  /* Sharp Structural Borders & Depth */
-  --border-subtle: #26395c;
+  /* Defined Architectural Borders & Physical Card Lift */
+  --border-subtle: #a7bad3;
   --border-accent: #3b82f6;
-  --border-purple: #334a73;
+  --border-purple: #94a8c4;
 
-  --shadow-sm: 0 2px 6px rgba(2, 6, 23, 0.35);
-  --shadow-md: 0 16px 36px -12px rgba(2, 6, 23, 0.65);
-  --shadow-glow: 0 14px 28px -10px rgba(37, 99, 235, 0.25);
+  --shadow-sm: 0 2px 5px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 14px 30px -10px rgba(15, 23, 42, 0.16), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+  --shadow-glow: 0 14px 28px -10px rgba(29, 78, 216, 0.22);
 
   /* Clean Technical Fonts */
   --font-serif: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -59,40 +59,40 @@
   --transition-base: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Crisp Daylight Slate Light Theme Toggle */
-[data-theme='light'] {
-  --bg-primary: #e4ebf5;
-  --bg-secondary: #eff4fb;
-  --bg-card: #ffffff;
-  --bg-card-hover: #ffffff;
-  --bg-card-solid: #ffffff;
-  --bg-surface-nested: #f5f8fc;
-  --bg-surface-muted: #d5e0ef;
-  --bg-glass: rgba(255, 255, 255, 0.94);
+/* Optional Deep Slate Dark Theme Toggle */
+[data-theme='dark'] {
+  --bg-primary: #0d1526;
+  --bg-secondary: #121d33;
+  --bg-card: #15223b;
+  --bg-card-hover: #1a2a47;
+  --bg-card-solid: #15223b;
+  --bg-surface-nested: #1c2c4a;
+  --bg-surface-muted: #24375c;
+  --bg-glass: rgba(13, 21, 38, 0.92);
 
-  --text-primary: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #475569;
-  --text-dim: #64748b;
+  --text-primary: #ffffff;
+  --text-secondary: #e2e8f0;
+  --text-muted: #cbd5e1;
+  --text-dim: #94a3b8;
 
-  --accent-primary: #1d4ed8;
-  --accent-cyan: #0284c7;
-  --accent-blue: #2563eb;
-  --accent-indigo: #1e40af;
-  --accent-purple: #b45309;
-  --accent-rose: #0f766e;
-  --accent-emerald: #047857;
-  --accent-amber: #b45309;
+  --accent-primary: #38bdf8;
+  --accent-cyan: #38bdf8;
+  --accent-blue: #60a5fa;
+  --accent-indigo: #3b82f6;
+  --accent-purple: #fbbf24;
+  --accent-rose: #34d399;
+  --accent-emerald: #34d399;
+  --accent-amber: #fbbf24;
 
-  --gradient-brand: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
-  --gradient-brand-soft: linear-gradient(135deg, #0f172a 0%, #1e40af 100%);
-  --gradient-subtle: #eff6ff;
+  --gradient-brand: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+  --gradient-brand-soft: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+  --gradient-subtle: rgba(37, 99, 235, 0.16);
 
-  --border-subtle: #cbd7e8;
-  --border-accent: #60a5fa;
-  --border-purple: #cbd5e1;
+  --border-subtle: #26395c;
+  --border-accent: #3b82f6;
+  --border-purple: #334a73;
 
-  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 14px 30px -12px rgba(15, 23, 42, 0.14);
-  --shadow-glow: 0 14px 28px -10px rgba(37, 99, 235, 0.18);
+  --shadow-sm: 0 2px 6px rgba(2, 6, 23, 0.35);
+  --shadow-md: 0 16px 36px -12px rgba(2, 6, 23, 0.65);
+  --shadow-glow: 0 14px 28px -10px rgba(37, 99, 235, 0.25);
 }
