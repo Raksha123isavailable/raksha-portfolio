@@ -53,14 +53,18 @@
   }
 }
 
-/* Practical Solid Developer Canvas */
+/* Bold Solid Midnight-Navy Developer Canvas */
 .app-shell {
   position: relative;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   overflow-x: clip;
-  background-color: var(--bg-primary);
+  background: linear-gradient(180deg, #101b33 0%, #0b1324 52%, #0e182e 100%);
+}
+
+[data-theme='light'] .app-shell {
+  background: var(--bg-primary);
 }
 
 main,
