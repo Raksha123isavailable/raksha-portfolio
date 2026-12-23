@@ -61,7 +61,7 @@ export const personalInfo = {
   college: 'Janapriya Multiple Campus',
   university: 'Tribhuvan University',
   location: 'Pokhara, Nepal',
-  email: 'rakshachhetri514@gmail.com',
+  email: 'raksha.chhetri@janapriya.edu.np',
   githubUsername: 'Raksha123isavailable',
   github: 'https://github.com/Raksha123isavailable',
   linkedinName: 'Raksha Chhetri',
