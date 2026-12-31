@@ -3,15 +3,18 @@ import {
   ArrowRight,
   Award,
   ChevronDown,
+  Code2,
   FileDown,
   Github,
   GraduationCap,
   Linkedin,
   Mail,
   MapPin,
+  Sparkles,
   Trophy,
 } from 'lucide-react';
 import { isPlaceholderValue, personalInfo as defaultPersonalInfo } from '../data/portfolioData';
+import { Tilt3DCard } from './Tilt3DCard';
 import './Hero.css';
 
 export function Hero({
@@ -58,44 +61,49 @@ export function Hero({
   return (
     <section id="home" className="hero-section">
       <div className="container hero-grid">
-        {/* Studio Designer Portrait Showcase — Circular Focal Stage */}
+        {/* Floating Sculpted 3D Portrait Showcase — No Boxy Outer Card */}
         <div className="hero-visual">
-          <figure className="hero-photo-frame card">
-            <div className="studio-frame-header">
-              <span className="studio-tag-left">
-                <span className="studio-tag-dot" aria-hidden="true" />
-                <span>BIM • {personalInfo.currentSemesterShort}</span>
-              </span>
-              <span className="studio-tag-right">PKR // NP</span>
+          <Tilt3DCard className="hero-portrait-showcase" maxTilt={9} scale={1.02}>
+            <div className="portrait-ambient-aura" aria-hidden="true" />
+            <div className="portrait-orbit-ring" aria-hidden="true">
+              <span className="portrait-orbit-dot" />
             </div>
 
-            <div className="hero-photo-stage">
-              <div className="hero-photo-halo" aria-hidden="true" />
-              <div className="hero-photo-ring">
-                <div className="hero-photo-crop">
-                  <img
-                    src={personalInfo.profileImage}
-                    alt={`${personalInfo.fullName} portrait`}
-                    className="hero-photo-img"
-                  />
-                </div>
-              </div>
-              <div className="portrait-floating-pill">
-                <Trophy size={13} />
-                <span>Nepal Topper • 2083 BS</span>
+            <div className="portrait-floating-badge badge-top-left">
+              <Trophy size={13} />
+              <span>3rd Sem Nepal Topper • 2083</span>
+            </div>
+
+            <div className="portrait-floating-badge badge-right">
+              <Code2 size={13} />
+              <span>BIM • {personalInfo.currentSemesterShort}</span>
+            </div>
+
+            <div className="hero-photo-ring">
+              <div className="hero-photo-crop">
+                <img
+                  src={personalInfo.profileImage}
+                  alt={`${personalInfo.fullName} portrait`}
+                  className="hero-photo-img"
+                />
               </div>
             </div>
 
-            <figcaption className="hero-portrait-caption">
-              <strong className="portrait-name-tag">{personalInfo.fullName}</strong>
+            <div className="portrait-glass-nameplate">
+              <div className="nameplate-top">
+                <strong className="portrait-name-tag">{personalInfo.fullName}</strong>
+                <span className="nameplate-sparkle" aria-hidden="true">
+                  <Sparkles size={14} />
+                </span>
+              </div>
               <span className="portrait-role-tag">
                 Aspiring Software Developer • Pokhara
               </span>
-              <div className="portrait-divider" aria-hidden="true" />
-              <p>{personalInfo.college}</p>
-              <span className="portrait-univ-tag">{personalInfo.university}</span>
-            </figcaption>
-          </figure>
+              <span className="portrait-univ-tag">
+                {personalInfo.college} • {personalInfo.university}
+              </span>
+            </div>
+          </Tilt3DCard>
         </div>
 
         {/* Clean Human Editorial Intro */}

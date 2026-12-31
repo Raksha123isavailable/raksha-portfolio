@@ -106,14 +106,16 @@ export function Academics({ academicData = defaultAcademicData }) {
 
                   <p className="timeline-description">{entry.description}</p>
 
-                  <ul className="timeline-highlights">
-                    {entry.highlights.map((hl) => (
-                      <li key={hl}>
-                        <CheckCircle2 size={14} />
-                        <span>{hl}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  {entry.highlights && entry.highlights.length > 0 && (
+                    <ul className="timeline-highlights">
+                      {entry.highlights.map((hl) => (
+                        <li key={hl}>
+                          <CheckCircle2 size={14} />
+                          <span>{hl}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </Tilt3DCard>
               ))}
             </div>

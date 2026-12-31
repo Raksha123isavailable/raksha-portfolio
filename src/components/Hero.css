@@ -14,139 +14,115 @@
   gap: 44px;
 }
 
-/* Studio Designer Portrait Showcase */
+/* Floating 3D Sculpted Editorial Portrait Showcase */
 .hero-visual {
   display: flex;
   justify-content: center;
+  padding: 12px 10px 6px;
 }
 
-.hero-photo-frame {
+.hero-portrait-showcase {
   position: relative;
   width: 100%;
-  max-width: 348px;
-  padding: 18px 22px 24px;
-  border-radius: 22px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-md);
+  max-width: 360px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  overflow: hidden;
+  padding: 18px 12px 8px;
 }
 
-.hero-photo-frame::before {
-  content: '';
+.portrait-ambient-aura {
   position: absolute;
-  inset: 0 0 auto 0;
-  height: 92px;
-  background: linear-gradient(
-    180deg,
-    rgba(91, 33, 182, 0.08) 0%,
-    rgba(253, 224, 71, 0.04) 60%,
-    transparent 100%
-  );
-  pointer-events: none;
-}
-
-.studio-frame-header {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-dim);
-  padding-bottom: 14px;
-}
-
-.studio-tag-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--accent-primary);
-}
-
-.studio-tag-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent-primary);
-  box-shadow: 0 0 0 3px rgba(91, 33, 182, 0.16);
-}
-
-.studio-tag-right {
-  color: var(--text-dim);
-}
-
-.hero-photo-stage {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: 18px;
-}
-
-.hero-photo-halo {
-  position: absolute;
-  top: 50%;
+  top: 44%;
   left: 50%;
-  width: 266px;
-  height: 266px;
-  transform: translate(-50%, -52%);
+  width: 340px;
+  height: 340px;
+  transform: translate(-50%, -50%);
   border-radius: 50%;
-  border: 1px dashed rgba(91, 33, 182, 0.28);
   background: radial-gradient(
     circle,
-    rgba(253, 224, 71, 0.18) 0%,
-    rgba(139, 92, 246, 0.12) 55%,
-    transparent 74%
+    rgba(253, 224, 71, 0.34) 0%,
+    rgba(139, 92, 246, 0.24) 48%,
+    rgba(56, 189, 248, 0.14) 68%,
+    transparent 76%
   );
+  filter: blur(18px);
   pointer-events: none;
+}
+
+.portrait-orbit-ring {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 312px;
+  height: 312px;
+  margin-left: -156px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(91, 33, 182, 0.28);
+  animation: portraitOrbit 24s linear infinite;
+  pointer-events: none;
+}
+
+.portrait-orbit-dot {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-radius: 50%;
+  background: #eab308;
+  box-shadow: 0 0 0 4px rgba(234, 179, 8, 0.24);
+}
+
+@keyframes portraitOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .hero-photo-ring {
   position: relative;
-  width: 236px;
-  height: 236px;
-  padding: 5px;
+  z-index: 2;
+  width: 284px;
+  height: 284px;
+  padding: 6px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #5b21b6 0%, #eab308 52%, #0284c7 100%);
-  box-shadow: 0 18px 34px -14px rgba(76, 29, 149, 0.34);
+  background: linear-gradient(135deg, #5b21b6 0%, #f59e0b 48%, #0284c7 100%);
+  box-shadow:
+    0 24px 48px -16px rgba(76, 29, 149, 0.38),
+    0 0 0 10px rgba(255, 255, 255, 0.42);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease;
 }
 
-[data-theme='dark'] .hero-photo-frame::before {
-  background: linear-gradient(
-    180deg,
-    rgba(167, 139, 250, 0.12) 0%,
-    rgba(251, 191, 36, 0.05) 60%,
-    transparent 100%
-  );
+.hero-portrait-showcase:hover .hero-photo-ring {
+  transform: scale(1.02);
+  box-shadow:
+    0 28px 56px -14px rgba(76, 29, 149, 0.45),
+    0 0 0 12px rgba(255, 255, 255, 0.56);
 }
 
-[data-theme='dark'] .studio-tag-dot {
-  background: #a78bfa;
-  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.22);
-}
-
-[data-theme='dark'] .hero-photo-halo {
-  border-color: rgba(167, 139, 250, 0.32);
+[data-theme='dark'] .portrait-ambient-aura {
   background: radial-gradient(
     circle,
-    rgba(251, 191, 36, 0.12) 0%,
-    rgba(167, 139, 250, 0.14) 55%,
+    rgba(251, 191, 36, 0.18) 0%,
+    rgba(167, 139, 250, 0.22) 50%,
     transparent 74%
   );
 }
 
+[data-theme='dark'] .portrait-orbit-ring {
+  border-color: rgba(167, 139, 250, 0.34);
+}
+
 [data-theme='dark'] .hero-photo-ring {
-  background: linear-gradient(135deg, #a78bfa 0%, #f1ece4 50%, #fbbf24 100%);
+  background: linear-gradient(135deg, #a78bfa 0%, #fbbf24 50%, #38bdf8 100%);
+  box-shadow:
+    0 24px 50px -14px rgba(0, 0, 0, 0.72),
+    0 0 0 10px rgba(255, 255, 255, 0.06);
 }
 
 .hero-photo-crop {
@@ -165,48 +141,117 @@
   object-position: 46% 20%;
   transform: scale(1.48);
   transform-origin: 46% 20%;
-  filter: contrast(1.05) saturate(1.05);
+  filter: contrast(1.05) saturate(1.06) brightness(1.02);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.portrait-floating-pill {
-  position: relative;
-  z-index: 2;
-  margin-top: -16px;
+.hero-portrait-showcase:hover .hero-photo-img {
+  transform: scale(1.54);
+}
+
+/* Floating Frosted Micro-Badges Around the Portrait */
+.portrait-floating-badge {
+  position: absolute;
+  z-index: 4;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 14px;
+  padding: 7px 12px;
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #ffffff;
-  background: var(--gradient-brand-soft);
-  border: 2px solid var(--bg-card-solid);
-  box-shadow: 0 8px 18px -6px rgba(30, 27, 75, 0.45);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 24px -8px rgba(30, 27, 75, 0.25);
+  animation: badgeFloat 4.8s ease-in-out infinite;
 }
 
-[data-theme='dark'] .portrait-floating-pill {
-  color: #14110e;
-  background: linear-gradient(135deg, #fbbf24 0%, #fde68a 100%);
+.portrait-floating-badge.badge-top-left {
+  top: 22px;
+  left: -6px;
+  color: #5b21b6;
 }
 
-.hero-portrait-caption {
+.portrait-floating-badge.badge-right {
+  top: 184px;
+  right: -8px;
+  color: #0369a1;
+  animation-delay: -2.2s;
+}
+
+[data-theme='dark'] .portrait-floating-badge {
+  color: #f1ece4;
+  background: rgba(29, 25, 21, 0.86);
+  border-color: rgba(167, 139, 250, 0.38);
+  box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.65);
+}
+
+[data-theme='dark'] .portrait-floating-badge.badge-top-left {
+  color: #fbbf24;
+}
+
+[data-theme='dark'] .portrait-floating-badge.badge-right {
+  color: #c4b5fd;
+}
+
+@keyframes badgeFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Frosted Glass Nameplate Overlapping Portrait Base */
+.portrait-glass-nameplate {
   position: relative;
-  z-index: 1;
-  width: 100%;
-  padding: 2px 4px 0;
+  z-index: 4;
+  width: 92%;
+  margin-top: -28px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow-md);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 4px;
+  gap: 3px;
+}
+
+[data-theme='dark'] .portrait-glass-nameplate {
+  background: rgba(29, 25, 21, 0.92);
+  border-color: rgba(167, 139, 250, 0.3);
+}
+
+.nameplate-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.nameplate-sparkle {
+  color: #b45309;
+  display: inline-flex;
+}
+
+[data-theme='dark'] .nameplate-sparkle {
+  color: #fbbf24;
 }
 
 .portrait-name-tag {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.42rem;
+  font-size: 1.45rem;
   font-weight: 700;
   letter-spacing: -0.015em;
   color: var(--text-primary);
@@ -214,30 +259,17 @@
 
 .portrait-role-tag {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   font-weight: 600;
   color: var(--accent-primary);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
 
-.portrait-divider {
-  width: 48px;
-  height: 2px;
-  border-radius: 999px;
-  background: var(--border-subtle);
-  margin: 6px 0 4px;
-}
-
-.hero-portrait-caption p {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
 .portrait-univ-tag {
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   color: var(--text-muted);
+  margin-top: 2px;
 }
 
 /* Editorial Copy Column */
@@ -572,6 +604,27 @@
 @media (max-width: 600px) {
   .hero-section {
     padding: 28px 0 32px;
+  }
+
+  .hero-photo-ring {
+    width: 236px;
+    height: 236px;
+  }
+
+  .portrait-orbit-ring {
+    width: 266px;
+    height: 266px;
+    margin-left: -133px;
+  }
+
+  .portrait-floating-badge.badge-top-left {
+    left: 4px;
+    top: 12px;
+  }
+
+  .portrait-floating-badge.badge-right {
+    right: 4px;
+    top: 158px;
   }
 
   .hero-ledger-grid {

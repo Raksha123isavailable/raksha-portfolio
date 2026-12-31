@@ -86,8 +86,14 @@ export function About({
                   <span className="info-key">Academic Rank</span>
                   <span className="info-val">Nepal Topper (2083)</span>
                 </div>
-                <AnimatedStat target={3.4} decimals={2} suffix=" GPA" label="+2 Science" />
-                <AnimatedStat target={3.65} decimals={2} suffix=" GPA" label="SEE (2078 BS)" />
+                <div className="about-info-item">
+                  <span className="info-key">Current Degree</span>
+                  <span className="info-val">BIM • {personalInfo.currentSemesterShort}</span>
+                </div>
+                <div className="about-info-item">
+                  <span className="info-key">University</span>
+                  <span className="info-val">{personalInfo.university}</span>
+                </div>
                 <AnimatedStat target={11} decimals={0} suffix=" Features" label="Issue Tracker" />
               </div>
             </Tilt3DCard>

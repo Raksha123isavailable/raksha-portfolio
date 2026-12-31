@@ -117,16 +117,15 @@ export const academicData = {
       highlight: true,
     },
     {
-      label: 'Grade 12 (+2 Science)',
-      value: '3.40 GPA',
-      detail: 'Prativa Secondary School',
+      label: 'Hackathon Honor',
+      value: '2nd Runner-Up',
+      detail: 'Codefest 2026 • Gandaki Province (Team SolveX)',
       highlight: true,
     },
     {
-      label: 'SEE (2078 BS)',
-      value: '3.65 GPA',
-      detail: 'Himanchal Boarding School',
-      highlight: true,
+      label: 'Campus Leadership',
+      value: 'Hult Prize',
+      detail: 'Organizing Committee • Event Team Member (2025)',
     },
   ],
   timeline: [
@@ -139,11 +138,8 @@ export const academicData = {
       location: 'Pokhara, Nepal',
       status: '3rd Sem Nepal Topper (2083)',
       description:
-        'Undergraduate coursework focused on structured programming, object-oriented design, web technologies, relational database management systems, and enterprise information systems.',
-      highlights: [
-        '3rd Semester Nepal Topper — 2083 BS (Tribhuvan University)',
-        'Architected and built Community Issue Tracker as a flagship academic system',
-      ],
+        'Undergraduate program combining software development, web engineering, relational databases, and enterprise information systems.',
+      highlights: ['Built Community Issue Tracker as a multi-role academic project'],
     },
     {
       id: 'codefest-timeline',
@@ -154,8 +150,8 @@ export const academicData = {
       location: 'Pokhara, Nepal',
       status: '2nd Runner-Up',
       description:
-        'Collaborated within Team SolveX during the Gandaki Provincial Hackathon to design, build, and pitch a practical software prototype under competition constraints.',
-      highlights: ['Awarded Gandaki Province 2nd Runner-Up (2026)'],
+        'Designed and pitched a practical software prototype with Team SolveX at the Gandaki Provincial Hackathon.',
+      highlights: [],
     },
     {
       id: 'hult-timeline',
@@ -166,8 +162,8 @@ export const academicData = {
       location: 'Pokhara, Nepal',
       status: 'Organizing Committee',
       description:
-        'Served on the 2024–2025 Hult Prize OnCampus Organizing Committee, managing event logistics, team coordination, and student outreach initiatives.',
-      highlights: ['2024–2025 OnCampus Program Event Team Member'],
+        'Coordinated campus event operations, participant teams, and outreach for the 2024–2025 Hult Prize OnCampus Program.',
+      highlights: [],
     },
     {
       id: 'grade-12',
@@ -178,8 +174,8 @@ export const academicData = {
       location: 'Pokhara, Nepal',
       status: 'GPA: 3.40',
       description:
-        'Completed Higher Secondary Education in the Science stream, strengthening analytical reasoning and quantitative foundations prior to BIM.',
-      highlights: ['Grade 12 Board GPA: 3.40 (Science Stream)'],
+        'Completed Higher Secondary studies in Science, building analytical reasoning and quantitative skills.',
+      highlights: [],
     },
     {
       id: 'see',
@@ -190,35 +186,25 @@ export const academicData = {
       location: 'Pokhara, Nepal',
       status: 'GPA: 3.65',
       description:
-        'Completed secondary schooling at Himanchal Boarding School with consistent academic performance across core subjects.',
-      highlights: ['SEE GPA: 3.65 (2078 BS)'],
+        'Completed secondary schooling with a strong foundation in mathematics and core academics.',
+      highlights: [],
     },
   ],
   distinctionsPanel: {
-    title: 'Academic Distinctions & Focus',
+    title: 'Key Academic Milestones',
     summary:
-      'Consistent academic performance paired with hands-on software projects and collaborative tech events.',
+      'Focused academic growth paired with practical software builds and campus leadership.',
     cards: [
       {
         badge: '2083 BS',
         title: '3rd Semester Nepal Topper',
-        detail: 'Ranked top nationally in the BIM 3rd Semester examination.',
+        detail: 'Ranked top nationally in the BIM 3rd Semester examination (Tribhuvan University).',
         highlight: true,
       },
       {
         badge: 'Campus & University',
         title: 'Janapriya Multiple Campus',
         detail: 'BIM ({semesterFull}) • Tribhuvan University, Pokhara.',
-      },
-      {
-        badge: '+2 Science',
-        title: '3.40 GPA — Prativa Secondary School',
-        detail: 'Higher secondary studies in Science (NEB).',
-      },
-      {
-        badge: 'SEE 2078',
-        title: '3.65 GPA — Himanchal Boarding School',
-        detail: 'Secondary Education Examination.',
       },
     ],
   },
