@@ -3,7 +3,6 @@ import {
   ArrowRight,
   Award,
   ChevronDown,
-  Code2,
   FileDown,
   Github,
   GraduationCap,
@@ -61,22 +60,12 @@ export function Hero({
   return (
     <section id="home" className="hero-section">
       <div className="container hero-grid">
-        {/* Floating Sculpted 3D Portrait Showcase — No Boxy Outer Card */}
+        {/* Floating Sculpted 3D Portrait Showcase — Clean Ring & Nameplate */}
         <div className="hero-visual">
           <Tilt3DCard className="hero-portrait-showcase" maxTilt={9} scale={1.02}>
             <div className="portrait-ambient-aura" aria-hidden="true" />
             <div className="portrait-orbit-ring" aria-hidden="true">
               <span className="portrait-orbit-dot" />
-            </div>
-
-            <div className="portrait-floating-badge badge-top-left">
-              <Trophy size={13} />
-              <span>3rd Sem Nepal Topper • 2083</span>
-            </div>
-
-            <div className="portrait-floating-badge badge-right">
-              <Code2 size={13} />
-              <span>BIM • {personalInfo.currentSemesterShort}</span>
             </div>
 
             <div className="hero-photo-ring">

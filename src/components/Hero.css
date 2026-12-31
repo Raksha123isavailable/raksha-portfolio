@@ -149,65 +149,6 @@
   transform: scale(1.54);
 }
 
-/* Floating Frosted Micro-Badges Around the Portrait */
-.portrait-floating-badge {
-  position: absolute;
-  z-index: 4;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 0 10px 24px -8px rgba(30, 27, 75, 0.25);
-  animation: badgeFloat 4.8s ease-in-out infinite;
-}
-
-.portrait-floating-badge.badge-top-left {
-  top: 22px;
-  left: -6px;
-  color: #5b21b6;
-}
-
-.portrait-floating-badge.badge-right {
-  top: 184px;
-  right: -8px;
-  color: #0369a1;
-  animation-delay: -2.2s;
-}
-
-[data-theme='dark'] .portrait-floating-badge {
-  color: #f1ece4;
-  background: rgba(29, 25, 21, 0.86);
-  border-color: rgba(167, 139, 250, 0.38);
-  box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.65);
-}
-
-[data-theme='dark'] .portrait-floating-badge.badge-top-left {
-  color: #fbbf24;
-}
-
-[data-theme='dark'] .portrait-floating-badge.badge-right {
-  color: #c4b5fd;
-}
-
-@keyframes badgeFloat {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
-}
-
 /* Frosted Glass Nameplate Overlapping Portrait Base */
 .portrait-glass-nameplate {
   position: relative;
@@ -615,16 +556,6 @@
     width: 266px;
     height: 266px;
     margin-left: -133px;
-  }
-
-  .portrait-floating-badge.badge-top-left {
-    left: 4px;
-    top: 12px;
-  }
-
-  .portrait-floating-badge.badge-right {
-    right: 4px;
-    top: 158px;
   }
 
   .hero-ledger-grid {
