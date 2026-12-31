@@ -53,18 +53,27 @@
   }
 }
 
-/* Balanced Medium-Light Nordic Slate-Blue Canvas */
+/* Luminous Layered Studio Background — Balanced Depth & Crisp Contrast */
 .app-shell {
   position: relative;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   overflow-x: clip;
-  background: linear-gradient(180deg, #c9d7e8 0%, #becfe4 55%, #c9d7e8 100%);
+  background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(circle at 12% 7%, rgba(165, 180, 252, 0.42) 0%, transparent 40%),
+    radial-gradient(circle at 88% 14%, rgba(125, 211, 252, 0.34) 0%, transparent 38%),
+    radial-gradient(circle at 50% 62%, rgba(221, 214, 254, 0.24) 0%, transparent 52%),
+    linear-gradient(180deg, #dde6f7 0%, #e8eefb 50%, #dbe4f6 100%);
 }
 
 [data-theme='dark'] .app-shell {
-  background: var(--bg-primary);
+  background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(167, 139, 250, 0.09) 0%, transparent 42%),
+    radial-gradient(circle at 86% 24%, rgba(251, 191, 36, 0.05) 0%, transparent 36%),
+    linear-gradient(180deg, #14110e 0%, #171310 55%, #14110e 100%);
 }
 
 main,
@@ -139,12 +148,16 @@ footer {
   max-width: 64ch;
 }
 
-/* Cohesive Engineering Accent Emphasis */
+/* Expressive Editorial Accent Typography */
 .gradient-text {
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
+  font-style: italic;
   font-weight: 700;
-  color: var(--accent-primary);
-  letter-spacing: -0.025em;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.02em;
 }
 
 /* Clean Architectural Card */

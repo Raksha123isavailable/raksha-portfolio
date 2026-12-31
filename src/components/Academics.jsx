@@ -26,6 +26,9 @@ function AcademicStatCard({ item }) {
 
 export function Academics({ academicData = defaultAcademicData }) {
   const { distinctionsPanel, semesterRecords = [] } = academicData;
+  const completedAndCurrentSemesters = semesterRecords.filter(
+    (rec) => rec.status !== 'Upcoming'
+  );
 
   return (
     <section id="academics" className="section">
@@ -146,15 +149,15 @@ export function Academics({ academicData = defaultAcademicData }) {
             <Tilt3DCard className="semesters-panel card" maxTilt={4} scale={1.01}>
               <div className="semesters-header">
                 <div>
-                  <h3 className="subsection-heading">BIM Semester Tracker (1st – 8th)</h3>
+                  <h3 className="subsection-heading">BIM Completed &amp; Current Semesters</h3>
                   <p className="semesters-note">
-                    Automatically advances each semester and updates via Portfolio Studio.
+                    Completed BIM semesters alongside my active semester — updates automatically as each new semester begins.
                   </p>
                 </div>
               </div>
 
               <div className="semester-grid">
-                {semesterRecords.map((rec) => (
+                {completedAndCurrentSemesters.map((rec) => (
                   <div
                     key={rec.semester}
                     className={`semester-card ${rec.status === 'Current' ? 'is-current' : ''}`}

@@ -42,7 +42,50 @@
   gap: 16px;
   color: var(--text-secondary);
   font-size: 0.98rem;
-  line-height: 1.75;
+  line-height: 1.78;
+}
+
+.personality-highlights-box {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-nested);
+  border: 1px solid var(--border-subtle);
+}
+
+.personality-box-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  margin-bottom: 10px;
+}
+
+.personality-tags-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.personality-tag {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.personality-tag.is-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: #ffffff;
+  background: var(--gradient-brand);
+  border-color: transparent;
 }
 
 .about-info-grid {

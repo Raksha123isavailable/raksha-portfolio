@@ -61,7 +61,8 @@
 
 .intro-word-last {
   display: inline-block;
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
+  font-style: italic;
   font-weight: 700;
   color: var(--accent-primary);
 }

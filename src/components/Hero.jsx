@@ -100,12 +100,21 @@ export function Hero({
           </h1>
 
           <p className="hero-description">
-            I am <strong>{personalInfo.fullName}</strong>, a {personalInfo.currentSemester}{' '}
-            Bachelor of Information Management (BIM) student at{' '}
-            <strong>{personalInfo.college}</strong> ({personalInfo.university}), Pokhara. I build
-            maintainable web applications and structured database systems — highlighted by my major
-            civic-tech build, the <strong>Community Issue Tracker</strong>.
+            I am <strong>{personalInfo.fullName}</strong>, a{' '}
+            <span className="hero-key-trait">{personalInfo.currentSemester} BIM student</span> at{' '}
+            <strong>{personalInfo.college}</strong> ({personalInfo.university}), Pokhara, and{' '}
+            <span className="hero-key-trait">3rd Semester Nepal Topper (2083)</span>. Focused on
+            clarity, teamwork, and practical engineering, I build structured web applications and
+            database systems — highlighted by my flagship civic-tech project,{' '}
+            <strong>Community Issue Tracker</strong>.
           </p>
+
+          <div className="hero-personality-strip" aria-label="Key strengths and qualities">
+            <span className="personality-chip highlight">Nepal Topper • 2083 BS</span>
+            <span className="personality-chip">Problem-Solving Mindset</span>
+            <span className="personality-chip">Codefest 2026 • 2nd Runner-Up</span>
+            <span className="personality-chip">Hult Prize Organizing Team</span>
+          </div>
 
           <div className="hero-ledger-grid">
             {highlights.map((item) => {

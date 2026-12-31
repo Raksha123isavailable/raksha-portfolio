@@ -71,6 +71,16 @@ export function About({
                 ))}
               </div>
 
+              <div className="personality-highlights-box">
+                <span className="personality-box-label">Core Strengths &amp; Personality</span>
+                <div className="personality-tags-grid">
+                  <span className="personality-tag is-accent">National Topper Mindset</span>
+                  <span className="personality-tag">Analytical Problem Solver</span>
+                  <span className="personality-tag">Collaborative Team Leader</span>
+                  <span className="personality-tag">Practical Civic-Tech Builder</span>
+                </div>
+              </div>
+
               <div className="about-info-grid">
                 <div className="about-info-item">
                   <span className="info-key">Academic Rank</span>

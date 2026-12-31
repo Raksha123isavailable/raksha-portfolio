@@ -1,13 +1,16 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   AlertCircle,
   Camera,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   ClipboardList,
   Compass,
   Database,
   FolderGit2,
   Github,
+  Heart,
   Layers,
   ListChecks,
   Monitor,
@@ -239,6 +242,33 @@ function SystemInterfacePreview({
   );
 }
 
+const featureNotes = {
+  'User Registration and Login':
+    'Role-aware authentication separating Citizens, Administrators, Supervisors, and Cleaners/Workers with clean access boundaries.',
+  'Citizen Issue Reporting':
+    'Structured digital submission form enabling local residents to log community problems cleanly without paperwork.',
+  'Uploading Photographs of Issues':
+    'Supports attaching photographic evidence directly to issue reports for faster visual verification by authorities.',
+  'Issue Categorization':
+    'Organizes complaints by problem domain (Garbage Accumulation, Damaged Roads, Drainage, Water Supply, and Public Infrastructure).',
+  'Complaint Status Tracking':
+    'Real-time complaint lifecycle visibility across Pending, In Progress, and Resolved states.',
+  'Admin Dashboard':
+    'Central management console where Administrators review incoming complaints, oversee statistics, and route assignments.',
+  'Supervisor Dashboard':
+    'Dedicated workspace for Supervisors to coordinate field teams and verify resolution progress.',
+  'Cleaner/Worker Dashboard':
+    'Streamlined field view for cleaners and workers to inspect assigned complaints and update task completion.',
+  'Complaint Assignment and Management':
+    'Direct complaint routing from Admin queues to responsible Supervisors and field staff with status history.',
+  'Pending and Completed Issue Statistics':
+    'Aggregated counts tracking open pending complaints alongside completed resolutions.',
+  'Monitoring and Reporting':
+    'Centralized oversight connecting citizen reports with departmental accountability and resolution summaries.',
+};
+
+const LIKED_STORAGE_KEY = 'raksha_cit_liked_v1';
+
 export function FeaturedProject({
   featuredProject = defaultFeaturedProject,
   onExternalAction,
@@ -247,7 +277,24 @@ export function FeaturedProject({
   const [demoIssues, setDemoIssues] = useState(initialDemoIssues);
   const [newCategory, setNewCategory] = useState('Water Supply');
   const [newTitle, setNewTitle] = useState('');
+  const [detailsOpen, setDetailsOpen] = useState(true);
+  const [selectedFeature, setSelectedFeature] = useState(featuredProject.features[0]);
+  const [liked, setLiked] = useState(() => {
+    try {
+      return window.localStorage.getItem(LIKED_STORAGE_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
   const activeShot = featuredProject.screenshots[activeShotIndex];
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(LIKED_STORAGE_KEY, String(liked));
+    } catch {
+      // Ignore storage write errors
+    }
+  }, [liked]);
 
   const handleAddIssue = (e) => {
     e.preventDefault();
@@ -309,17 +356,39 @@ export function FeaturedProject({
               ))}
             </div>
 
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={() => onExternalAction(featuredProject.githubUrl, 'GitHub Profile')}
-            >
-              <Github size={17} />
-              <span>View on GitHub</span>
-            </button>
+            <div className="featured-top-actions">
+              <button
+                type="button"
+                className={`btn btn-secondary btn-like-project ${liked ? 'is-liked' : ''}`}
+                onClick={() => setLiked((prev) => !prev)}
+                aria-pressed={liked}
+              >
+                <Heart size={16} fill={liked ? 'currentColor' : 'none'} />
+                <span>{liked ? 'Liked' : 'Like Project'}</span>
+              </button>
+
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => setDetailsOpen((prev) => !prev)}
+                aria-expanded={detailsOpen}
+              >
+                {detailsOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                <span>{detailsOpen ? 'Details Open' : 'View Full Details'}</span>
+              </button>
+
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => onExternalAction(featuredProject.githubUrl, 'GitHub Profile')}
+              >
+                <Github size={17} />
+                <span>View on GitHub</span>
+              </button>
+            </div>
           </div>
 
-          {/* Overview & Problem Statement */}
+          {/* Overview & Problem Statement — Always Open & Visible */}
           <div className="featured-two-col">
             <div className="featured-block">
               <h3 className="block-heading">
@@ -337,6 +406,9 @@ export function FeaturedProject({
               <p>{featuredProject.problemStatement}</p>
             </div>
           </div>
+
+          {detailsOpen && (
+            <>
 
           {/* Animated 3-Tier System Architecture Flow */}
           <div className="arch-pipeline">
@@ -459,18 +531,38 @@ export function FeaturedProject({
             <div className="featured-panel">
               <h3 className="block-heading">
                 <ListChecks size={18} />
-                <span>Key Features ({featuredProject.features.length})</span>
+                <span>Key Features ({featuredProject.features.length}) — Tap to View Details</span>
               </h3>
               <ol className="features-grid">
-                {featuredProject.features.map((feat, idx) => (
-                  <li key={feat} className="feature-chip">
-                    <span className="feature-num">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <span>{feat}</span>
-                  </li>
-                ))}
+                {featuredProject.features.map((feat, idx) => {
+                  const isActive = selectedFeature === feat;
+                  return (
+                    <li key={feat}>
+                      <button
+                        type="button"
+                        className={`feature-chip feature-chip-btn ${isActive ? 'is-selected' : ''}`}
+                        onClick={() => setSelectedFeature(feat)}
+                        aria-pressed={isActive}
+                      >
+                        <span className="feature-num">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <span>{feat}</span>
+                      </button>
+                    </li>
+                  );
+                })}
               </ol>
+
+              {selectedFeature && (
+                <div className="feature-detail-inspector" role="region" aria-live="polite">
+                  <strong>{selectedFeature}</strong>
+                  <p>
+                    {featureNotes[selectedFeature] ||
+                      'Core module of the Community Issue Tracker built with React.js, Python, and SQLite.'}
+                  </p>
+                </div>
+              )}
             </div>
           </div>
 
@@ -496,6 +588,8 @@ export function FeaturedProject({
               ))}
             </div>
           </div>
+            </>
+          )}
         </div>
       </div>
     </section>

@@ -189,23 +189,68 @@
 }
 
 .hero-title-serif {
-  font-family: var(--font-display);
-  font-weight: 800;
-  color: var(--accent-primary);
-  letter-spacing: -0.03em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.02em;
 }
 
 .hero-description {
-  font-size: 0.98rem;
+  font-size: 1rem;
   color: var(--text-secondary);
-  max-width: 60ch;
-  margin-bottom: 22px;
-  line-height: 1.68;
+  max-width: 62ch;
+  margin-bottom: 16px;
+  line-height: 1.72;
 }
 
 .hero-description strong {
   color: var(--text-primary);
+  font-weight: 700;
+}
+
+.hero-key-trait {
+  display: inline;
+  font-weight: 700;
+  color: var(--accent-primary);
+  background: rgba(37, 70, 216, 0.08);
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+[data-theme='dark'] .hero-key-trait {
+  color: #c4b5fd;
+  background: rgba(167, 139, 250, 0.16);
+}
+
+.hero-personality-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.personality-chip {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  padding: 5px 11px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+
+.personality-chip.highlight {
+  color: var(--accent-primary);
+  background: var(--gradient-subtle);
+  border-color: var(--border-accent);
 }
 
 /* Crisp Editorial Fact Ledger (No Neon Gradients) */

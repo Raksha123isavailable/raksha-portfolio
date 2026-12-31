@@ -1,13 +1,13 @@
 :root {
-  /* Balanced Medium-Light Nordic Slate-Blue Palette — Light, Clear & Distinct from White */
-  --bg-primary: #c4d3e6;
-  --bg-secondary: #d3dfee;
-  --bg-card: #ffffff;
+  /* Luminous Periwinkle-Pearl & Cool Mist Studio Palette */
+  --bg-primary: #dde6f7;
+  --bg-secondary: #e9effb;
+  --bg-card: rgba(255, 255, 255, 0.96);
   --bg-card-hover: #ffffff;
   --bg-card-solid: #ffffff;
-  --bg-surface-nested: #f1f5fa;
-  --bg-surface-muted: #dce6f2;
-  --bg-glass: rgba(255, 255, 255, 0.94);
+  --bg-surface-nested: #f3f6fc;
+  --bg-surface-muted: #e3ebf8;
+  --bg-glass: rgba(255, 255, 255, 0.92);
 
   /* Crisp High-Contrast Ink */
   --text-primary: #0f172a;
@@ -15,33 +15,33 @@
   --text-muted: #334155;
   --text-dim: #475569;
 
-  /* Developer Cobalt, Deep Sky & Warm Ochre Accents */
-  --accent-primary: #1d4ed8;
-  --accent-cyan: #0369a1;
+  /* Indigo-Sapphire, Ocean Sky & Emerald Accents */
+  --accent-primary: #2546d8;
+  --accent-cyan: #0284c7;
   --accent-blue: #2563eb;
-  --accent-indigo: #1e40af;
-  --accent-purple: #0f766e;
+  --accent-indigo: #3730a3;
+  --accent-purple: #6d28d9;
   --accent-rose: #0f766e;
   --accent-emerald: #047857;
   --accent-amber: #b45309;
 
-  --gradient-brand: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
-  --gradient-brand-soft: linear-gradient(135deg, #0f172a 0%, #1e40af 100%);
-  --gradient-subtle: #eaf1fb;
+  --gradient-brand: linear-gradient(135deg, #1e3a8a 0%, #3b5bdb 55%, #0284c7 100%);
+  --gradient-brand-soft: linear-gradient(135deg, #1e293b 0%, #2546d8 100%);
+  --gradient-subtle: #edf2fd;
 
-  /* Defined Architectural Borders & Physical Card Lift */
-  --border-subtle: #a7bad3;
-  --border-accent: #3b82f6;
-  --border-purple: #94a8c4;
+  /* Architectural Borders & Layered Card Elevation */
+  --border-subtle: #c1d0ea;
+  --border-accent: #5b7cff;
+  --border-purple: #c4b5fd;
 
-  --shadow-sm: 0 2px 5px rgba(15, 23, 42, 0.08);
-  --shadow-md: 0 14px 30px -10px rgba(15, 23, 42, 0.16), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
-  --shadow-glow: 0 14px 28px -10px rgba(29, 78, 216, 0.22);
+  --shadow-sm: 0 2px 6px rgba(30, 41, 99, 0.07);
+  --shadow-md: 0 14px 32px -12px rgba(30, 41, 99, 0.16), 0 4px 10px -2px rgba(30, 41, 99, 0.06);
+  --shadow-glow: 0 14px 28px -10px rgba(37, 70, 216, 0.24);
 
-  /* Clean Technical Fonts */
-  --font-serif: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Editorial + Technical Typography Pairing */
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
   /* Layout & Spacing */

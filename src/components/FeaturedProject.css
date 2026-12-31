@@ -17,6 +17,25 @@
   border-bottom: 1px solid var(--border-subtle);
 }
 
+.featured-top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-like-project.is-liked {
+  color: #be123c;
+  border-color: rgba(225, 29, 72, 0.4);
+  background: rgba(255, 228, 230, 0.72);
+}
+
+[data-theme='dark'] .btn-like-project.is-liked {
+  color: #fda4af;
+  border-color: rgba(251, 113, 133, 0.45);
+  background: rgba(225, 29, 72, 0.16);
+}
+
 .project-subtabs {
   display: flex;
   flex-wrap: wrap;
@@ -695,6 +714,49 @@
   border: 1px solid var(--border-subtle);
   font-size: 0.86rem;
   color: var(--text-secondary);
+}
+
+.feature-chip-btn {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast),
+    transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.feature-chip-btn:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-1px);
+}
+
+.feature-chip-btn.is-selected {
+  border-color: var(--accent-primary);
+  background: var(--gradient-subtle);
+  color: var(--text-primary);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+.feature-detail-inspector {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.feature-detail-inspector strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--accent-primary);
+  margin-bottom: 4px;
+}
+
+.feature-detail-inspector p {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.58;
 }
 
 .feature-num {
