@@ -61,8 +61,10 @@
 .brand-text {
   display: flex;
   flex-direction: column;
+  font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.96rem;
+  font-size: 0.98rem;
+  letter-spacing: -0.02em;
   line-height: 1.2;
   color: var(--text-primary);
   white-space: nowrap;

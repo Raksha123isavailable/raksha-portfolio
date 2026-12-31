@@ -68,11 +68,11 @@
 }
 
 .intro-accent-rule {
-  width: 140px;
+  width: 148px;
   height: 3px;
   border-radius: 999px;
   transform-origin: center;
-  background: linear-gradient(90deg, #38bdf8, #fbbf24);
+  background: linear-gradient(90deg, #5b21b6, #eab308, #0284c7);
   margin-bottom: 14px;
 }
 

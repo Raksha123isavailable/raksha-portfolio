@@ -1,47 +1,47 @@
 :root {
-  /* Luminous Periwinkle-Pearl & Cool Mist Studio Palette */
-  --bg-primary: #dde6f7;
-  --bg-secondary: #e9effb;
-  --bg-card: rgba(255, 255, 255, 0.96);
+  /* Soft Lavender-Linen & Champagne Studio Palette — Harmonizes With Portrait */
+  --bg-primary: #e5e1f0;
+  --bg-secondary: #eeebf7;
+  --bg-card: rgba(255, 255, 255, 0.95);
   --bg-card-hover: #ffffff;
   --bg-card-solid: #ffffff;
-  --bg-surface-nested: #f3f6fc;
-  --bg-surface-muted: #e3ebf8;
-  --bg-glass: rgba(255, 255, 255, 0.92);
+  --bg-surface-nested: #f7f5fc;
+  --bg-surface-muted: #ebe6f7;
+  --bg-glass: rgba(246, 244, 252, 0.9);
 
   /* Crisp High-Contrast Ink */
-  --text-primary: #0f172a;
-  --text-secondary: #1e293b;
-  --text-muted: #334155;
-  --text-dim: #475569;
+  --text-primary: #141024;
+  --text-secondary: #27203d;
+  --text-muted: #463d63;
+  --text-dim: #635982;
 
-  /* Indigo-Sapphire, Ocean Sky & Emerald Accents */
-  --accent-primary: #2546d8;
-  --accent-cyan: #0284c7;
-  --accent-blue: #2563eb;
-  --accent-indigo: #3730a3;
-  --accent-purple: #6d28d9;
+  /* Studio Iris-Violet, Deep Ocean & Warm Gold Accents */
+  --accent-primary: #5b21b6;
+  --accent-cyan: #0369a1;
+  --accent-blue: #4f46e5;
+  --accent-indigo: #4338ca;
+  --accent-purple: #7c3aed;
   --accent-rose: #0f766e;
   --accent-emerald: #047857;
   --accent-amber: #b45309;
 
-  --gradient-brand: linear-gradient(135deg, #1e3a8a 0%, #3b5bdb 55%, #0284c7 100%);
-  --gradient-brand-soft: linear-gradient(135deg, #1e293b 0%, #2546d8 100%);
-  --gradient-subtle: #edf2fd;
+  --gradient-brand: linear-gradient(135deg, #4c1d95 0%, #6d28d9 52%, #0284c7 100%);
+  --gradient-brand-soft: linear-gradient(135deg, #1e1b4b 0%, #5b21b6 100%);
+  --gradient-subtle: #f1ecfe;
 
-  /* Architectural Borders & Layered Card Elevation */
-  --border-subtle: #c1d0ea;
-  --border-accent: #5b7cff;
+  /* Refined Architectural Borders & Studio Depth */
+  --border-subtle: #cfc6e4;
+  --border-accent: #8b5cf6;
   --border-purple: #c4b5fd;
 
-  --shadow-sm: 0 2px 6px rgba(30, 41, 99, 0.07);
-  --shadow-md: 0 14px 32px -12px rgba(30, 41, 99, 0.16), 0 4px 10px -2px rgba(30, 41, 99, 0.06);
-  --shadow-glow: 0 14px 28px -10px rgba(37, 70, 216, 0.24);
+  --shadow-sm: 0 2px 8px rgba(39, 32, 61, 0.07);
+  --shadow-md: 0 18px 36px -14px rgba(49, 34, 88, 0.18), 0 4px 12px -2px rgba(49, 34, 88, 0.06);
+  --shadow-glow: 0 14px 30px -10px rgba(91, 33, 182, 0.25);
 
-  /* Editorial + Technical Typography Pairing */
-  --font-serif: 'Fraunces', Georgia, serif;
-  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Distinctive Editorial + Software Studio Typography */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
   /* Layout & Spacing */

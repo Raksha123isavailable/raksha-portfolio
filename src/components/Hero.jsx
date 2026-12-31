@@ -58,23 +58,40 @@ export function Hero({
   return (
     <section id="home" className="hero-section">
       <div className="container hero-grid">
-        {/* Profile Portrait First — Crisp Circular Framing */}
+        {/* Studio Designer Portrait Showcase — Circular Focal Stage */}
         <div className="hero-visual">
           <figure className="hero-photo-frame card">
-            <div className="hero-photo-ring">
-              <div className="hero-photo-crop">
-                <img
-                  src={personalInfo.profileImage}
-                  alt={`${personalInfo.fullName} portrait`}
-                  className="hero-photo-img"
-                />
+            <div className="studio-frame-header">
+              <span className="studio-tag-left">
+                <span className="studio-tag-dot" aria-hidden="true" />
+                <span>BIM • {personalInfo.currentSemesterShort}</span>
+              </span>
+              <span className="studio-tag-right">PKR // NP</span>
+            </div>
+
+            <div className="hero-photo-stage">
+              <div className="hero-photo-halo" aria-hidden="true" />
+              <div className="hero-photo-ring">
+                <div className="hero-photo-crop">
+                  <img
+                    src={personalInfo.profileImage}
+                    alt={`${personalInfo.fullName} portrait`}
+                    className="hero-photo-img"
+                  />
+                </div>
+              </div>
+              <div className="portrait-floating-pill">
+                <Trophy size={13} />
+                <span>Nepal Topper • 2083 BS</span>
               </div>
             </div>
 
             <figcaption className="hero-portrait-caption">
               <strong className="portrait-name-tag">{personalInfo.fullName}</strong>
-              <span className="portrait-role-tag">BIM {personalInfo.currentSemester} • Pokhara, Nepal</span>
-              <span className="portrait-honor-tag">3rd Semester Nepal Topper • 2083 BS</span>
+              <span className="portrait-role-tag">
+                Aspiring Software Developer • Pokhara
+              </span>
+              <div className="portrait-divider" aria-hidden="true" />
               <p>{personalInfo.college}</p>
               <span className="portrait-univ-tag">{personalInfo.university}</span>
             </figcaption>
