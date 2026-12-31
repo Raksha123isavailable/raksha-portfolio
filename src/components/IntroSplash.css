@@ -63,7 +63,8 @@
   display: inline-block;
   font-family: var(--font-serif);
   font-style: italic;
-  font-weight: 700;
+  font-weight: 400;
+  font-size: 1.12em;
   color: var(--accent-primary);
 }
 
@@ -72,7 +73,7 @@
   height: 3px;
   border-radius: 999px;
   transform-origin: center;
-  background: linear-gradient(90deg, #5b21b6, #eab308, #0284c7);
+  background: linear-gradient(90deg, #0f172a, #1d4ed8, #0284c7);
   margin-bottom: 14px;
 }
 
