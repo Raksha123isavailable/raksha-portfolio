@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://raksha-chhetri.pages.dev/sitemap.xml
